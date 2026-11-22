@@ -1,0 +1,469 @@
+[
+  {
+    "scenario": "01_pto_tracker",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 45.79,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "The project summary is not provided in the input.",
+        "features": [],
+        "user_stories": [],
+        "assumptions": [],
+        "open_questions": []
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"The project summary is not provided in the input.\",\n  \"features\": [],\n  \"user_stories\": [],\n  \"assumptions\": [],\n  \"open_questions\": []\n}"
+    }
+  },
+  {
+    "scenario": "02_crud_notes",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 31.96,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "A simple personal note-taking web app with features to create, edit, delete, and search personal notes.",
+        "features": [
+          {
+            "name": "Create",
+            "description": "Allow users to create new personal notes with a title and content.",
+            "priority": "medium"
+          },
+          {
+            "name": "Edit",
+            "description": "Enable users to update existing personal notes with a new title and content.",
+            "priority": "medium"
+          },
+          {
+            "name": "Delete",
+            "description": "Provide users with options to remove personal notes from the list.",
+            "priority": "medium"
+          },
+          {
+            "name": "Search",
+            "description": "Allow users to search for personal notes by title or content.",
+            "priority": "medium"
+          }
+        ],
+        "user_stories": [
+          {
+            "role": "User",
+            "goal": "Create a personal note with a title and content.",
+            "benefit": "Help users organize and store their personal information easily."
+          },
+          {
+            "role": "User",
+            "goal": "Edit an existing personal note.",
+            "benefit": "Provide flexibility in managing personal information."
+          },
+          {
+            "role": "User",
+            "goal": "Delete a personal note from the list.",
+            "benefit": "Ensure users have control over their data."
+          },
+          {
+            "role": "User",
+            "goal": "Search for personal notes by title or content.",
+            "benefit": "Help users find information they need efficiently."
+          }
+        ],
+        "assumptions": [
+          "The user will have access to a local file system for storing personal notes.",
+          "The search functionality will be based on the exact content of the note.",
+          "The delete functionality will remove the note from the list without affecting other data."
+        ],
+        "open_questions": [
+          "What is the maximum number of personal notes a user can store?",
+          "How will the search functionality handle case sensitivity?",
+          "Can users store notes in different formats like text or images?"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"A simple personal note-taking web app with features to create, edit, delete, and search personal notes.\",\n  \"features\": [\n    {\n      \"name\": \"Create\",\n      \"description\": \"Allow users to create new personal notes with a title and content.\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"name\": \"Edit\",\n      \"description\": \"Enable users to update existing personal notes with a new title and content.\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"name\": \"Delete\",\n      \"description\": \"Provide users with options to remove personal notes from the list.\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"name\": \"Search\",\n      \"description\": \"Allow users to search for personal notes by title or content.\",\n      \"priority\": \"medium\"\n    }\n  ],\n  \"user_stories\": [\n    {\n      \"role\": \"User\",\n      \"goal\": \"Create a personal note with a title and content.\",\n      \"benefit\": \"Help users organize and store their personal information easily.\"\n    },\n    {\n      \"role\": \"User\",\n      \"goal\": \"Edit an existing personal note.\",\n      \"benefit\": \"Provide flexibility in managing personal information.\"\n    },\n    {\n      \"role\": \"User\",\n      \"goal\": \"Delete a personal note from the list.\",\n      \"benefit\": \"Ensure users have control over their data.\"\n    },\n    {\n      \"role\": \"User\",\n      \"goal\": \"Search for personal notes by title or content.\",\n      \"benefit\": \"Help users find information they need efficiently.\"\n    }\n  ],\n  \"assumptions\": [\n    \"The user will have access to a local file system for storing personal notes.\",\n    \"The search functionality will be based on the exact content of the note.\",\n    \"The delete functionality will remove the note from the list without affecting other data.\"\n  ],\n  \"open_questions\": [\n    \"What is the maximum number of personal notes a user can store?\",\n    \"How will the search functionality handle case sensitivity?\",\n    \"Can users store notes in different formats like text or images?\"\n  ]\n}"
+    }
+  },
+  {
+    "scenario": "03_ecommerce_cart",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 19.9,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "A project specification for an online store selling handmade candles with a shopping cart and checkout functionality. No payment gateway is specified.",
+        "features": [
+          {
+            "name": "Online Store",
+            "description": "A platform for selling handmade candles with a shopping cart and checkout functionality.",
+            "priority": "medium"
+          }
+        ],
+        "user_stories": [
+          {
+            "role": "Customer Service",
+            "goal": "Ensure a seamless shopping experience",
+            "benefit": "Provide a secure and user-friendly checkout process."
+          },
+          {
+            "role": "Product Development",
+            "goal": "Enhance the product range",
+            "benefit": "Expand the range of handmade candles available for customers."
+          }
+        ],
+        "assumptions": [
+          "The online store will be accessible via a web-based interface.",
+          "The payment process will be handled through a secure payment gateway.",
+          "The shopping cart will be integrated with the checkout process."
+        ],
+        "open_questions": [
+          "What payment method will be used for transactions?",
+          "How will the online store ensure security during payments?"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"A project specification for an online store selling handmade candles with a shopping cart and checkout functionality. No payment gateway is specified.\",\n  \"features\": [\n    {\n      \"name\": \"Online Store\",\n      \"description\": \"A platform for selling handmade candles with a shopping cart and checkout functionality.\",\n      \"priority\": \"medium\"\n    }\n  ],\n  \"user_stories\": [\n    {\n      \"role\": \"Customer Service\",\n      \"goal\": \"Ensure a seamless shopping experience\",\n      \"benefit\": \"Provide a secure and user-friendly checkout process.\"\n    },\n    {\n      \"role\": \"Product Development\",\n      \"goal\": \"Enhance the product range\",\n      \"benefit\": \"Expand the range of handmade candles available for customers.\"\n    }\n  ],\n  \"assumptions\": [\n    \"The online store will be accessible via a web-based interface.\",\n    \"The payment process will be handled through a secure payment gateway.\",\n    \"The shopping cart will be integrated with the checkout process.\"\n  ],\n  \"open_questions\": [\n    \"What payment method will be used for transactions?\",\n    \"How will the online store ensure security during payments?\"\n  ]\n}"
+    }
+  },
+  {
+    "scenario": "04_clinic_booking",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 6.01,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "The project summary is not provided in the input text. Please provide the project summary to proceed with the specification.",
+        "features": [],
+        "user_stories": [],
+        "assumptions": [],
+        "open_questions": []
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"The project summary is not provided in the input text. Please provide the project summary to proceed with the specification.\",\n  \"features\": [],\n  \"user_stories\": [],\n  \"assumptions\": [],\n  \"open_questions\": []\n}"
+    }
+  },
+  {
+    "scenario": "05_crm_leads",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 26.99,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "A lightweight CRM system designed to track leads, call logs, and deal stages for sales reps.",
+        "features": [
+          {
+            "name": "Lead Management",
+            "description": "Track and manage leads with features like lead history, follow-up status, and lead assignment.",
+            "priority": "medium"
+          },
+          {
+            "name": "Call Log Tracking",
+            "description": "Record and track sales calls with features like call duration, call type, and call outcome.",
+            "priority": "medium"
+          },
+          {
+            "name": "Deal Stages",
+            "description": "Track the stages of deals, including deal creation, negotiation, closing, and termination.",
+            "priority": "medium"
+          }
+        ],
+        "user_stories": [
+          {
+            "role": "Sales Rep",
+            "goal": "Track all lead information and call logs",
+            "benefit": "Help sales reps stay organized and improve lead management."
+          },
+          {
+            "role": "Sales Rep",
+            "goal": "Monitor deal stages",
+            "benefit": "Help sales reps understand the flow of deals and improve deal management."
+          }
+        ],
+        "assumptions": [
+          "The CRM will be used by sales reps only.",
+          "Lead and call log data will be stored securely.",
+          "The system will be used in a real-time environment."
+        ],
+        "open_questions": [
+          "What data will be stored in the CRM?",
+          "How will lead and call log data be tracked?",
+          "What features will be included in the CRM?"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"A lightweight CRM system designed to track leads, call logs, and deal stages for sales reps.\",\n  \"features\": [\n    {\n      \"name\": \"Lead Management\",\n      \"description\": \"Track and manage leads with features like lead history, follow-up status, and lead assignment.\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"name\": \"Call Log Tracking\",\n      \"description\": \"Record and track sales calls with features like call duration, call type, and call outcome.\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"name\": \"Deal Stages\",\n      \"description\": \"Track the stages of deals, including deal creation, negotiation, closing, and termination.\",\n      \"priority\": \"medium\"\n    }\n  ],\n  \"user_stories\": [\n    {\n      \"role\": \"Sales Rep\",\n      \"goal\": \"Track all lead information and call logs\",\n      \"benefit\": \"Help sales reps stay organized and improve lead management.\"\n    },\n    {\n      \"role\": \"Sales Rep\",\n      \"goal\": \"Monitor deal stages\",\n      \"benefit\": \"Help sales reps understand the flow of deals and improve deal management.\"\n    }\n  ],\n  \"assumptions\": [\n    \"The CRM will be used by sales reps only.\",\n    \"Lead and call log data will be stored securely.\",\n    \"The system will be used in a real-time environment.\"\n  ],\n  \"open_questions\": [\n    \"What data will be stored in the CRM?\",\n    \"How will lead and call log data be tracked?\",\n    \"What features will be included in the CRM?\"\n  ]\n}"
+    }
+  },
+  {
+    "scenario": "06_saas_dashboard",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 17.76,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "A project summary for an analytics dashboard that provides weekly active users and conversion rates.",
+        "features": [
+          {
+            "name": "Analytics Dashboard",
+            "description": "A dashboard that provides weekly active users and conversion rates.",
+            "priority": "medium"
+          }
+        ],
+        "user_stories": [
+          {
+            "role": "Data Analyst",
+            "goal": "Track and analyze user activity and conversion rates over time.",
+            "benefit": "Help in making informed business decisions."
+          }
+        ],
+        "assumptions": [
+          "The data is available in a structured format.",
+          "The dashboard will be accessible via a web interface.",
+          "The user will have access to the data and tools required."
+        ],
+        "open_questions": [
+          "How will the data be integrated with existing systems?",
+          "What tools will be used to visualize the data?",
+          "How will the dashboard be maintained and updated?"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"A project summary for an analytics dashboard that provides weekly active users and conversion rates.\",\n  \"features\": [\n    {\n      \"name\": \"Analytics Dashboard\",\n      \"description\": \"A dashboard that provides weekly active users and conversion rates.\",\n      \"priority\": \"medium\"\n    }\n  ],\n  \"user_stories\": [\n    {\n      \"role\": \"Data Analyst\",\n      \"goal\": \"Track and analyze user activity and conversion rates over time.\",\n      \"benefit\": \"Help in making informed business decisions.\"\n    }\n  ],\n  \"assumptions\": [\n    \"The data is available in a structured format.\",\n    \"The dashboard will be accessible via a web interface.\",\n    \"The user will have access to the data and tools required.\"\n  ],\n  \"open_questions\": [\n    \"How will the data be integrated with existing systems?\",\n    \"What tools will be used to visualize the data?\",\n    \"How will the dashboard be maintained and updated?\"\n  ]\n}"
+    }
+  },
+  {
+    "scenario": "07_mobile_expense",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 22.02,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "A mobile app designed to snap receipt photos and submit monthly expense reports.",
+        "features": [
+          {
+            "name": "Snap Receipt Photos",
+            "description": "Allow users to take high-resolution receipts from their mobile devices.",
+            "priority": "medium"
+          },
+          {
+            "name": "Monthly Expense Reports",
+            "description": "Generate and store monthly expense reports for users.",
+            "priority": "medium"
+          }
+        ],
+        "user_stories": [
+          {
+            "role": "User",
+            "goal": "Capture receipts for easy reference and submission",
+            "benefit": "Streamlines the process of capturing and submitting expense data."
+          }
+        ],
+        "assumptions": [
+          "The user will have access to their mobile device to take receipts.",
+          "The app will store receipts securely and be accessible on both the user's device and the server.",
+          "The app will automatically generate and save monthly expense reports."
+        ],
+        "open_questions": [
+          "What format should receipts be saved in?",
+          "How will the app handle user data privacy concerns?",
+          "What features will be added to support multiple payment methods?"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"A mobile app designed to snap receipt photos and submit monthly expense reports.\",\n  \"features\": [\n    {\n      \"name\": \"Snap Receipt Photos\",\n      \"description\": \"Allow users to take high-resolution receipts from their mobile devices.\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"name\": \"Monthly Expense Reports\",\n      \"description\": \"Generate and store monthly expense reports for users.\",\n      \"priority\": \"medium\"\n    }\n  ],\n  \"user_stories\": [\n    {\n      \"role\": \"User\",\n      \"goal\": \"Capture receipts for easy reference and submission\",\n      \"benefit\": \"Streamlines the process of capturing and submitting expense data.\"\n    }\n  ],\n  \"assumptions\": [\n    \"The user will have access to their mobile device to take receipts.\",\n    \"The app will store receipts securely and be accessible on both the user's device and the server.\",\n    \"The app will automatically generate and save monthly expense reports.\"\n  ],\n  \"open_questions\": [\n    \"What format should receipts be saved in?\",\n    \"How will the app handle user data privacy concerns?\",\n    \"What features will be added to support multiple payment methods?\"\n  ]\n}"
+    }
+  },
+  {
+    "scenario": "08_webhook_sync",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 23.17,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "A backend service that receives order webhooks and synchronizes inventory.",
+        "features": [
+          {
+            "name": "Order Webhook Reception",
+            "description": "The service should be able to receive and process order webhooks from the order system.",
+            "priority": "medium"
+          },
+          {
+            "name": "Inventory Sync",
+            "description": "The service should be able to synchronize inventory levels with the order system.",
+            "priority": "medium"
+          }
+        ],
+        "user_stories": [
+          {
+            "role": "System Administrator",
+            "goal": "Ensure the service can handle incoming webhooks and synchronize inventory efficiently.",
+            "benefit": "Provide a reliable and scalable solution for order and inventory management."
+          },
+          {
+            "role": "Data Analyst",
+            "goal": "Evaluate the system's performance and scalability for real-time data handling.",
+            "benefit": "Help optimize the system to meet business needs and ensure high availability."
+          }
+        ],
+        "assumptions": [
+          "The order system is already set up to send webhooks.",
+          "Inventory synchronization is feasible and can be integrated with the backend service.",
+          "The system can handle the volume of incoming webhooks and data transfers."
+        ],
+        "open_questions": [
+          "What is the expected integration with existing systems or APIs?",
+          "How will the system handle high traffic volumes?",
+          "What is the expected cost and budget for infrastructure and maintenance?"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"A backend service that receives order webhooks and synchronizes inventory.\",\n  \"features\": [\n    {\n      \"name\": \"Order Webhook Reception\",\n      \"description\": \"The service should be able to receive and process order webhooks from the order system.\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"name\": \"Inventory Sync\",\n      \"description\": \"The service should be able to synchronize inventory levels with the order system.\",\n      \"priority\": \"medium\"\n    }\n  ],\n  \"user_stories\": [\n    {\n      \"role\": \"System Administrator\",\n      \"goal\": \"Ensure the service can handle incoming webhooks and synchronize inventory efficiently.\",\n      \"benefit\": \"Provide a reliable and scalable solution for order and inventory management.\"\n    },\n    {\n      \"role\": \"Data Analyst\",\n      \"goal\": \"Evaluate the system's performance and scalability for real-time data handling.\",\n      \"benefit\": \"Help optimize the system to meet business needs and ensure high availability.\"\n    }\n  ],\n  \"assumptions\": [\n    \"The order system is already set up to send webhooks.\",\n    \"Inventory synchronization is feasible and can be integrated with the backend service.\",\n    \"The system can handle the volume of incoming webhooks and data transfers.\"\n  ],\n  \"open_questions\": [\n    \"What is the expected integration with existing systems or APIs?\",\n    \"How will the system handle high traffic volumes?\",\n    \"What is the expected cost and budget for infrastructure and maintenance?\"\n  ]\n}"
+    }
+  },
+  {
+    "scenario": "09_ambiguous_vague",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 24.43,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "Build an AI platform that makes workflows smarter and faster for everyone.",
+        "features": [
+          {
+            "name": "AI Platform",
+            "description": "Develop an AI platform that enables intelligent workflow automation.",
+            "priority": "medium"
+          },
+          {
+            "name": "Workflow Automation",
+            "description": "Integrate AI-driven workflow automation to optimize processes.",
+            "priority": "high"
+          },
+          {
+            "name": "User Experience",
+            "description": "Ensure a seamless and intuitive user experience for seamless workflow management.",
+            "priority": "medium"
+          }
+        ],
+        "user_stories": [
+          {
+            "role": "AI Platform Architect",
+            "goal": "Design and implement the AI platform architecture.",
+            "benefit": "Enable efficient and scalable workflow automation."
+          },
+          {
+            "role": "Workflow Automation Engineer",
+            "goal": "Develop and implement AI-driven workflow automation tools.",
+            "benefit": "Improve efficiency and reduce manual intervention."
+          }
+        ],
+        "assumptions": [
+          "The AI platform will be developed for enterprise-level use cases.",
+          "Workflow automation tools will be integrated with existing enterprise systems.",
+          "The platform will prioritize user experience and scalability."
+        ],
+        "open_questions": [
+          "What is the expected budget for AI platform development?",
+          "How will the platform handle real-time workflow updates?",
+          "What security protocols will be implemented for user data?"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"Build an AI platform that makes workflows smarter and faster for everyone.\",\n  \"features\": [\n    {\n      \"name\": \"AI Platform\",\n      \"description\": \"Develop an AI platform that enables intelligent workflow automation.\",\n      \"priority\": \"medium\"\n    },\n    {\n      \"name\": \"Workflow Automation\",\n      \"description\": \"Integrate AI-driven workflow automation to optimize processes.\",\n      \"priority\": \"high\"\n    },\n    {\n      \"name\": \"User Experience\",\n      \"description\": \"Ensure a seamless and intuitive user experience for seamless workflow management.\",\n      \"priority\": \"medium\"\n    }\n  ],\n  \"user_stories\": [\n    {\n      \"role\": \"AI Platform Architect\",\n      \"goal\": \"Design and implement the AI platform architecture.\",\n      \"benefit\": \"Enable efficient and scalable workflow automation.\"\n    },\n    {\n      \"role\": \"Workflow Automation Engineer\",\n      \"goal\": \"Develop and implement AI-driven workflow automation tools.\",\n      \"benefit\": \"Improve efficiency and reduce manual intervention.\"\n    }\n  ],\n  \"assumptions\": [\n    \"The AI platform will be developed for enterprise-level use cases.\",\n    \"Workflow automation tools will be integrated with existing enterprise systems.\",\n    \"The platform will prioritize user experience and scalability.\"\n  ],\n  \"open_questions\": [\n    \"What is the expected budget for AI platform development?\",\n    \"How will the platform handle real-time workflow updates?\",\n    \"What security protocols will be implemented for user data?\"\n  ]\n}"
+    }
+  },
+  {
+    "scenario": "10_contradictory",
+    "expected_behavior": "valid_spec",
+    "result": {
+      "ok": true,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 23.24,
+      "thinking_used": false,
+      "spec": {
+        "project_summary": "The mobile app is designed to work 100% offline with zero local storage and sync live every second.",
+        "features": [
+          {
+            "name": "Offline Functionality",
+            "description": "The app must work without relying on local storage.",
+            "priority": "high"
+          },
+          {
+            "name": "Zero Local Storage",
+            "description": "The app must not use any local storage.",
+            "priority": "high"
+          },
+          {
+            "name": "Live Sync",
+            "description": "The app must sync live every second.",
+            "priority": "high"
+          }
+        ],
+        "user_stories": [
+          {
+            "role": "Developer",
+            "goal": "Ensure the app works seamlessly without data.",
+            "benefit": "Maximize app performance and user experience."
+          },
+          {
+            "role": "User",
+            "goal": "Ensure the app functions as expected in all scenarios.",
+            "benefit": "Provide a reliable and secure experience for users."
+          }
+        ],
+        "assumptions": [
+          "The project is feasible within the given constraints.",
+          "All necessary features are available and compatible with the platform.",
+          "The team has the capability to implement the features as described."
+        ],
+        "open_questions": [
+          "What additional features would be needed for the app to work in extreme cases?",
+          "How can we ensure the app remains secure while maintaining zero local storage?"
+        ]
+      },
+      "error": null,
+      "raw_output": "{\n  \"project_summary\": \"The mobile app is designed to work 100% offline with zero local storage and sync live every second.\",\n  \"features\": [\n    {\n      \"name\": \"Offline Functionality\",\n      \"description\": \"The app must work without relying on local storage.\",\n      \"priority\": \"high\"\n    },\n    {\n      \"name\": \"Zero Local Storage\",\n      \"description\": \"The app must not use any local storage.\",\n      \"priority\": \"high\"\n    },\n    {\n      \"name\": \"Live Sync\",\n      \"description\": \"The app must sync live every second.\",\n      \"priority\": \"high\"\n    }\n  ],\n  \"user_stories\": [\n    {\n      \"role\": \"Developer\",\n      \"goal\": \"Ensure the app works seamlessly without data.\",\n      \"benefit\": \"Maximize app performance and user experience.\"\n    },\n    {\n      \"role\": \"User\",\n      \"goal\": \"Ensure the app functions as expected in all scenarios.\",\n      \"benefit\": \"Provide a reliable and secure experience for users.\"\n    }\n  ],\n  \"assumptions\": [\n    \"The project is feasible within the given constraints.\",\n    \"All necessary features are available and compatible with the platform.\",\n    \"The team has the capability to implement the features as described.\"\n  ],\n  \"open_questions\": [\n    \"What additional features would be needed for the app to work in extreme cases?\",\n    \"How can we ensure the app remains secure while maintaining zero local storage?\"\n  ]\n}"
+    }
+  },
+  {
+    "scenario": "11_failure_empty",
+    "expected_behavior": "reject_empty",
+    "result": {
+      "ok": false,
+      "model_name": "qwen3:0.6b",
+      "prompt_version": "spec_v1",
+      "duration_seconds": 0.0,
+      "thinking_used": false,
+      "spec": null,
+      "error": "Input requirement text is empty.",
+      "raw_output": null
+    }
+  }
+]
