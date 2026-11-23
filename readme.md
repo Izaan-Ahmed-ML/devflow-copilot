@@ -32,3 +32,21 @@ devflow-copilot/
 ├── .gitignore
 └── README.md
 ```
+
+## Day 2: Multimodal Requirements Analysis (`multimodal_v1`)
+
+### Overview
+Added local-first multimodal requirement normalization supporting **`text_only`**, **`image_only`**, and **`combined`** (text + image) inputs using `qwen3.5:0.8b` via local Ollama (`http://localhost:11434/api/chat`), built with Python standard library modules (`urllib.request`, `base64`, `json`, `pathlib`) and Pydantic schema validation.
+
+### Key Files
+- `schemas/multimodal.py`: Defines `UIEvidenceItem`, `NormalizedRequirementContext`, and `MultimodalAnalysisResult`, plus `@field_validator(..., mode="before")` coercion from single strings to `list[str]` for list fields (`observed_facts`, `assumed_details`, `absent_or_unclear`, and `interactions`).
+- `prompts/multimodal_v1.py`: Defines `PROMPT_VERSION = "multimodal_v1"`, system instructions separating observed facts, assumptions, missing/unclear items, and UI elements, and `build_multimodal_prompt(...)`.
+- `services/multimodal_analyzer.py`: Handles input guardrails, base64 image encoding, non-streaming JSON requests (`"think": False`, `"format": "json"`), error handling, latency tracking, and Pydantic validation.
+- `tests/run_day2_batch.py`: Runs 15 test cases (5 text-only, 5 image-only, 5 combined) plus a missing-image failure test (`fail_missing_image`), saving results to JSON.
+
+### Day 2 Batch Test Summary (`tests/day2_results_2.json`)
+- **Schema pass rate:** **14/15** non-error cases returned valid `NormalizedRequirementContext` objects (`ok: true`), and `fail_missing_image` returned `ok: false` in `0.0s` without hitting Ollama.
+- **Observed notes & limitations:**
+  - Single-string `absent_or_unclear` outputs from `qwen3.5:0.8b` were normalized into single-item lists via Pydantic `@field_validator`.
+  - One combined run (`comb_05_error`) hit a transient Ollama `HTTP 500` error during back-to-back local runs, and inference latency generally ranged between ~18s and ~37s (with one outlier at ~94s).
+  - Synthetic solid-color PNG fixtures lack visible UI widgets/text, and `input_mode` can occasionally be mislabeled inside model JSON unless set deterministically in code.

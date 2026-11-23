@@ -1,0 +1,346 @@
+[
+  {
+    "case_id": "text_01_auth",
+    "expected_mode": "text_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 94.02,
+    "context": {
+      "input_mode": "text_only",
+      "summary": "The client requires an email/password login system with a 'Forgot password' link and account lock after 5 failed attempts.",
+      "observed_facts": [],
+      "assumed_details": [
+        "Users will need to remember the password or use a password manager for security"
+      ],
+      "absent_or_unclear": [
+        "No image provided. The UI screen is not visible."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"text_only\",\n  \"summary\": \"The client requires an email/password login system with a 'Forgot password' link and account lock after 5 failed attempts.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [\"Users will need to remember the password or use a password manager for security\"],\n  \"absent_or_unclear\": \"No image provided. The UI screen is not visible.\",\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "text_02_invoices",
+    "expected_mode": "text_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 33.62,
+    "context": {
+      "input_mode": "text_only",
+      "summary": "Finance managers require filtering invoice data by status and exporting filtered results as CSV.",
+      "observed_facts": [],
+      "assumed_details": [
+        "The specific export format (e.g., Excel, PDF) is not mentioned; only 'CSV' is specified.",
+        "No UI elements are visible in the provided text.",
+        "User roles or specific business logic for filtering are not described.",
+        "Export functionality is implied but not explicitly defined as a separate feature request.",
+        "Filtering criteria and export parameters are not stated."
+      ],
+      "absent_or_unclear": [
+        "The exact CSV format (e.g., comma-separated values, Excel .xlsx extension) is unclear.",
+        "No screenshot or UI element description is available to analyze.",
+        "User interface components for the requested features are missing from the text input.",
+        "The specific filtering logic and export parameters are not described in the prompt."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"text_only\",\n  \"summary\": \"Finance managers require filtering invoice data by status and exporting filtered results as CSV.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [\"The specific export format (e.g., Excel, PDF) is not mentioned; only 'CSV' is specified.\", \"No UI elements are visible in the provided text.\", \"User roles or specific business logic for filtering are not described.\", \"Export functionality is implied but not explicitly defined as a separate feature request.\", \"Filtering criteria and export parameters are not stated.\"],\n  \"absent_or_unclear\": [\"The exact CSV format (e.g., comma-separated values, Excel .xlsx extension) is unclear.\", \"No screenshot or UI element description is available to analyze.\", \"User interface components for the requested features are missing from the text input.\", \"The specific filtering logic and export parameters are not described in the prompt.\"],\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "text_03_notifications",
+    "expected_mode": "text_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 24.52,
+    "context": {
+      "input_mode": "text_only",
+      "summary": "Users require in-app and email notifications for task assignments.",
+      "observed_facts": [
+        "Users want in-app and email notifications when a task is assigned to them."
+      ],
+      "assumed_details": [],
+      "absent_or_unclear": [
+        "No image provided. UI elements (e.g., notification icons, buttons) cannot be observed from the text alone.",
+        "The specific design of the UI or expected behavior for these notifications remains undefined in the prompt.",
+        "What constitutes a 'task' assignment is not explicitly defined."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"text_only\",\n  \"summary\": \"Users require in-app and email notifications for task assignments.\",\n  \"observed_facts\": [\"Users want in-app and email notifications when a task is assigned to them.\"],\n  \"assumed_details\": [],\n  \"absent_or_unclear\": [\"No image provided. UI elements (e.g., notification icons, buttons) cannot be observed from the text alone.\", \"The specific design of the UI or expected behavior for these notifications remains undefined in the prompt.\", \"What constitutes a 'task' assignment is not explicitly defined.\"],\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "text_04_search",
+    "expected_mode": "text_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 27.48,
+    "context": {
+      "input_mode": "text_only",
+      "summary": "Shoppers require an instant keyword search feature that includes price range and category filters.",
+      "observed_facts": [],
+      "assumed_details": [
+        "The specific implementation details of the search engine are not provided in the text.",
+        "The exact name or branding of the search engine is not mentioned.",
+        "No UI screenshot is available for analysis."
+      ],
+      "absent_or_unclear": [
+        "UI elements, screen layout, or interface design are not visible.",
+        "The target user experience (UX) details beyond the stated feature requirements are unclear.",
+        "The specific technical specifications of the search algorithm are not described."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"text_only\",\n  \"summary\": \"Shoppers require an instant keyword search feature that includes price range and category filters.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [\"The specific implementation details of the search engine are not provided in the text.\", \"The exact name or branding of the search engine is not mentioned.\", \"No UI screenshot is available for analysis.\"],\n  \"absent_or_unclear\": [\"UI elements, screen layout, or interface design are not visible.\", \"The target user experience (UX) details beyond the stated feature requirements are unclear.\", \"The specific technical specifications of the search algorithm are not described.\"],\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "text_05_roles",
+    "expected_mode": "text_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 22.54,
+    "context": {
+      "input_mode": "text_only",
+      "summary": "The client text states that admins can invite team members with specific permission levels (Viewer, Editor, or Admin). No visual evidence is provided.",
+      "observed_facts": [],
+      "assumed_details": [
+        "Admins have the capability to create invitation roles based on the specified permissions"
+      ],
+      "absent_or_unclear": [
+        "The exact list of permission levels (Viewer, Editor, Admin) and any associated UI controls or screens are not visible."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"text_only\",\n  \"summary\": \"The client text states that admins can invite team members with specific permission levels (Viewer, Editor, or Admin). No visual evidence is provided.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [\"Admins have the capability to create invitation roles based on the specified permissions\"],\n  \"absent_or_unclear\": \"The exact list of permission levels (Viewer, Editor, Admin) and any associated UI controls or screens are not visible.\",\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "img_01_login",
+    "expected_mode": "image_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 19.22,
+    "context": {
+      "input_mode": "image_only",
+      "summary": "Image is a solid blue color with no visible content, UI elements, or text.",
+      "observed_facts": [],
+      "assumed_details": [],
+      "absent_or_unclear": [
+        "No client text provided. The image itself is blank."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"image_only\",\n  \"summary\": \"Image is a solid blue color with no visible content, UI elements, or text.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [],\n  \"absent_or_unclear\": \"No client text provided. The image itself is blank.\",\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "img_02_dashboard",
+    "expected_mode": "image_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 27.47,
+    "context": {
+      "input_mode": "image_only",
+      "summary": "The image displays a solid, unchanging green color with no visible UI elements, text, or content.",
+      "observed_facts": [],
+      "assumed_details": [],
+      "absent_or_unclear": [
+        "No visual information is provided to analyze for UI components, text, or any other details.",
+        "The image appears to be a static background color without any context of an application or interface.",
+        "Any potential UI elements would need to be inferred from surrounding context which is not present in the input."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"image_only\",\n  \"summary\": \"The image displays a solid, unchanging green color with no visible UI elements, text, or content.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [],\n  \"absent_or_unclear\": [\"No visual information is provided to analyze for UI components, text, or any other details.\", \"The image appears to be a static background color without any context of an application or interface.\", \"Any potential UI elements would need to be inferred from surrounding context which is not present in the input.\"]\n  }"
+  },
+  {
+    "case_id": "img_03_checkout",
+    "expected_mode": "image_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 20.48,
+    "context": {
+      "input_mode": "image_only",
+      "summary": "Image is a solid yellow color with no visible content, UI elements, or text.",
+      "observed_facts": [],
+      "assumed_details": [],
+      "absent_or_unclear": [
+        "No client text provided. The image itself contains only the background color."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"image_only\",\n  \"summary\": \"Image is a solid yellow color with no visible content, UI elements, or text.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [],\n  \"absent_or_unclear\": \"No client text provided. The image itself contains only the background color.\",\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "img_04_settings",
+    "expected_mode": "image_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 19.4,
+    "context": {
+      "input_mode": "image_only",
+      "summary": "Image is a solid purple color with no visible UI elements, text, or content.",
+      "observed_facts": [],
+      "assumed_details": [],
+      "absent_or_unclear": [
+        "No information provided in the prompt. The image itself is empty."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"image_only\",\n  \"summary\": \"Image is a solid purple color with no visible UI elements, text, or content.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [],\n  \"absent_or_unclear\": \"No information provided in the prompt. The image itself is empty.\",\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "img_05_error",
+    "expected_mode": "image_only",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 18.1,
+    "context": {
+      "input_mode": "image_only",
+      "summary": "Image shows a solid, uniform red color with no visible UI elements or content.",
+      "observed_facts": [],
+      "assumed_details": [],
+      "absent_or_unclear": [
+        "No client text provided. No specific UI components are visible in the image."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"image_only\",\n  \"summary\": \"Image shows a solid, uniform red color with no visible UI elements or content.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [],\n  \"absent_or_unclear\": \"No client text provided. No specific UI components are visible in the image.\",\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "comb_01_login",
+    "expected_mode": "combined",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 32.79,
+    "context": {
+      "input_mode": "text_only",
+      "summary": "The client requires clarification on a login screen, specifically asking to identify the visible fields and states.",
+      "observed_facts": [],
+      "assumed_details": [
+        "The user is unsure about the specific fields or UI elements present in the login form.",
+        "The image provided is insufficient to determine the exact state of any UI components.",
+        "It is unclear if there are any buttons, inputs, or other interactive elements visible on the screen."
+      ],
+      "absent_or_unclear": [
+        "Specific field names (e.g., Email, Password), button states (e.g., 'Login', 'Forgot Password'), and any other UI elements present in the login form.",
+        "The exact state of the login form is not clearly defined from the provided image.",
+        "The user cannot confirm if there are any visible fields or interactive elements on the screen."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"text_only\",\n  \"summary\": \"The client requires clarification on a login screen, specifically asking to identify the visible fields and states.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [\"The user is unsure about the specific fields or UI elements present in the login form.\", \"The image provided is insufficient to determine the exact state of any UI components.\", \"It is unclear if there are any buttons, inputs, or other interactive elements visible on the screen.\"],\n  \"absent_or_unclear\": [\"Specific field names (e.g., Email, Password), button states (e.g., 'Login', 'Forgot Password'), and any other UI elements present in the login form.\", \"The exact state of the login form is not clearly defined from the provided image.\", \"The user cannot confirm if there are any visible fields or interactive elements on the screen.\"],\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "comb_02_dashboard",
+    "expected_mode": "combined",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 23.61,
+    "context": {
+      "input_mode": "combined",
+      "summary": "Client requires analysis of a dashboard showing weekly KPI cards, specifically asking what metrics are missing.",
+      "observed_facts": [
+        "Client mentions 'weekly KPI cards' as the visual content.",
+        "Client asks to note 'what metrics are missing' from the image."
+      ],
+      "assumed_details": [],
+      "absent_or_unclear": [],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"combined\",\n  \"summary\": \"Client requires analysis of a dashboard showing weekly KPI cards, specifically asking what metrics are missing.\",\n  \"observed_facts\": [\"Client mentions 'weekly KPI cards' as the visual content.\", \"Client asks to note 'what metrics are missing' from the image.\"],\n  \"assumed_details\": [],\n  \"absent_or_unclear\": [],\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "comb_03_checkout",
+    "expected_mode": "combined",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 30.43,
+    "context": {
+      "input_mode": "combined",
+      "summary": "Client requires a distinction between payment steps and unverified payment rules, with no specific UI screenshot or text visible.",
+      "observed_facts": [],
+      "assumed_details": [
+        "The client is likely referring to a payment flow in an application interface where 'payment step' might be labeled differently than 'payment rules'",
+        "Payment rules are typically defined as configuration settings or logic, not necessarily visual steps on a screen"
+      ],
+      "absent_or_unclear": [
+        "No UI screenshot or text provided. The distinction between 'payment step' and 'payment rules' is described in the client's verbal request."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"combined\",\n  \"summary\": \"Client requires a distinction between payment steps and unverified payment rules, with no specific UI screenshot or text visible.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [\"The client is likely referring to a payment flow in an application interface where 'payment step' might be labeled differently than 'payment rules'\", \"Payment rules are typically defined as configuration settings or logic, not necessarily visual steps on a screen\"],\n  \"absent_or_unclear\": \"No UI screenshot or text provided. The distinction between 'payment step' and 'payment rules' is described in the client's verbal request.\",\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "comb_04_settings",
+    "expected_mode": "combined",
+    "ok": true,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 36.77,
+    "context": {
+      "input_mode": "combined",
+      "summary": "Client requires confirmation of notification toggle functionality and a list of features that are not visible in the provided image.",
+      "observed_facts": [],
+      "assumed_details": [
+        "The image is empty or contains no UI elements to analyze for notifications or lists.",
+        "It is possible the image is a placeholder or background color.",
+        "The client's request implies there might be more content than shown, but it cannot be confirmed from this image alone."
+      ],
+      "absent_or_unclear": [
+        "The provided image does not contain any UI elements, text, or visual indicators of notifications or lists.",
+        "It is impossible to confirm if the image contains any relevant UI components at all.",
+        "The client's request for a list of 'what cannot be confirmed' implies there might be missing information in the prompt that isn't visible.",
+        "The image appears to be an empty purple rectangle, which makes it difficult to identify any UI elements or text."
+      ],
+      "ui_elements": []
+    },
+    "error": null,
+    "raw_output": "{\n  \"input_mode\": \"combined\",\n  \"summary\": \"Client requires confirmation of notification toggle functionality and a list of features that are not visible in the provided image.\",\n  \"observed_facts\": [],\n  \"assumed_details\": [\"The image is empty or contains no UI elements to analyze for notifications or lists.\", \"It is possible the image is a placeholder or background color.\", \"The client's request implies there might be more content than shown, but it cannot be confirmed from this image alone.\"],\n  \"absent_or_unclear\": [\"The provided image does not contain any UI elements, text, or visual indicators of notifications or lists.\", \"It is impossible to confirm if the image contains any relevant UI components at all.\", \"The client's request for a list of 'what cannot be confirmed' implies there might be missing information in the prompt that isn't visible.\", \"The image appears to be an empty purple rectangle, which makes it difficult to identify any UI elements or text.\"],\n  \"ui_elements\": []\n}"
+  },
+  {
+    "case_id": "comb_05_error",
+    "expected_mode": "combined",
+    "ok": false,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 33.45,
+    "context": null,
+    "error": "Ollama connection error: HTTP Error 500: Internal Server Error",
+    "raw_output": null
+  },
+  {
+    "case_id": "fail_missing_image",
+    "expected_mode": "error",
+    "ok": false,
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "multimodal_v1",
+    "duration_seconds": 0.0,
+    "context": null,
+    "error": "Image file not found: D:\\devflow-copilot\\tests\\fixtures\\does_not_exist.png",
+    "raw_output": null
+  }
+]
