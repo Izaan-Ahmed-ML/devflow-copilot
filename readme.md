@@ -1,4 +1,4 @@
-# MoinSystems AI DevFlow Copilot
+# AI DevFlow Copilot
 
 A local-first requirements-analysis tool built with Python, Pydantic, and local open-source models via Ollama (zero paid API dependencies).
 
