@@ -1,0 +1,96 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-03_artifacts_v2",
+    "created_at_utc": "2026-11-27T19:45:11.367285+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Users enter a 6-digit TOTP code from an authenticator app after password sign-in."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-03_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Verify TOTP code after password sign-in",
+      "benefit": "Ensure secure authentication flow and prevent brute-force attacks",
+      "acceptance_criteria": [
+        "User enters 6-digit TOTP code from authenticator app",
+        "System validates code against stored secret",
+        "Response indicates successful verification or failure"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-03_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Successful TOTP Verification",
+      "given": "User enters a valid 6-digit code from authenticator app",
+      "when": "Password sign-in is successful and secret is retrieved",
+      "then": "System returns success status with verification result"
+    },
+    {
+      "run_id": "eval_eval-03_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "Successful TOTP Verification (Different Code)",
+      "given": "User enters a different 6-digit code from authenticator app",
+      "when": "Password sign-in is successful and secret is retrieved",
+      "then": "System returns success status with verification result"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-03_artifacts_v2",
+    "frontend": [
+      "Implement TOTP validation logic in frontend API layer",
+      "Add UI element for user input field",
+      "Display success/failure messages to user"
+    ],
+    "backend": [
+      "Create POST endpoint for TOTP verification",
+      "Validate code length and format against secret",
+      "Return JSON response with status code and message"
+    ],
+    "data": [
+      "Store TOTP codes in secure database",
+      "Update user profile with stored secrets"
+    ],
+    "apis": [
+      "Implement API wrapper for frontend integration",
+      "Handle authentication token expiration gracefully"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Clock drift may cause code mismatch",
+      "Device enrollment flow may be incomplete"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-03_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Successful TOTP Verification",
+      "steps": [
+        "User enters valid 6-digit code from authenticator app",
+        "System validates code against stored secret",
+        "Response indicates success"
+      ],
+      "expected_result": "Success status with verification result"
+    },
+    {
+      "run_id": "eval_eval-03_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invalid TOTP Code Verification",
+      "steps": [
+        "User enters invalid 6-digit code from authenticator app",
+        "System rejects input with appropriate error message"
+      ],
+      "expected_result": "Validation failure response"
+    }
+  ],
+  "developer_prompt": "Generate TOTP verification API endpoints and frontend UI components for validating codes against stored secrets.",
+  "client_progress_update": "Client progress update: TOTP code validation logic implemented in frontend layer.",
+  "release_notes": "Release notes: Added TOTP verification functionality to authentication flow."
+}

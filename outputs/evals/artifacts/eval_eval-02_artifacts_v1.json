@@ -1,0 +1,112 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-02_artifacts_v1",
+    "created_at_utc": "2026-11-27T15:36:30.726964+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Project members upload a CSV or XLSX file to bulk-create tasks after previewing valid and invalid rows."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-02_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Upload a CSV or XLSX file to bulk-create tasks after previewing valid and invalid rows.",
+      "benefit": "Enables project members to batch create tasks with validation before committing data.",
+      "acceptance_criteria": [
+        "File upload triggers bulk task creation",
+        "Preview table highlights valid and invalid rows",
+        "Upload size is enforced by backend"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-02_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User uploads a CSV file to bulk-create tasks",
+      "given": "Unauthenticated user attempting upload",
+      "when": "User selects 'Upload' and files a CSV or XLSX, then clicks 'Preview Rows'",
+      "then": "Backend validates file size and returns preview table with highlighted valid/invalid rows"
+    },
+    {
+      "run_id": "eval_eval-02_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User uploads a large XLSX file to bulk-create tasks",
+      "given": "Unauthenticated user attempting upload",
+      "when": "User selects 'Upload' and files an XLSX, then clicks 'Preview Rows'",
+      "then": "Backend validates file size (max enforced) and returns preview table with highlighted valid/invalid rows"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-02_artifacts_v1",
+    "frontend": [
+      "File Dropzone component",
+      "Preview Table component"
+    ],
+    "backend": [
+      "CSV/XLSX validation logic",
+      "Bulk task creation API",
+      "Preview table rendering service"
+    ],
+    "data": [
+      "Uploaded file content",
+      "Validated row list",
+      "Highlighted valid/invalid rows"
+    ],
+    "apis": [
+      "File upload endpoint",
+      "Bulk task creation API",
+      "Preview table query endpoint"
+    ],
+    "dependencies": [
+      "Assumed file size enforcement",
+      "Unauthenticated user flow"
+    ],
+    "risks": [
+      "Large file handling overhead",
+      "Validation logic complexity"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-02_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Upload CSV file triggers bulk task creation",
+      "steps": [
+        "User selects 'Upload' and files a CSV",
+        "User clicks 'Preview Rows'",
+        "Backend returns preview table with highlighted valid/invalid rows"
+      ],
+      "expected_result": "Backend validates file size and returns preview table with highlighted valid/invalid rows"
+    },
+    {
+      "run_id": "eval_eval-02_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "Upload XLSX file triggers bulk task creation",
+      "steps": [
+        "User selects 'Upload' and files an XLSX",
+        "User clicks 'Preview Rows'",
+        "Backend returns preview table with highlighted valid/invalid rows"
+      ],
+      "expected_result": "Backend validates file size (max enforced) and returns preview table with highlighted valid/invalid rows"
+    },
+    {
+      "run_id": "eval_eval-02_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Upload file exceeds size limit triggers error",
+      "steps": [
+        "User selects 'Upload' and files a CSV or XLSX larger than allowed",
+        "Backend rejects upload with clear error message"
+      ],
+      "expected_result": "Backend rejects upload with clear error message indicating size exceeded"
+    }
+  ],
+  "developer_prompt": "Build frontend UI for File Dropzone and Preview Table to handle CSV/XLSX uploads. Implement backend logic to validate file sizes against assumed maximum, return preview table highlighting valid/invalid rows before saving. Ensure unauthenticated user flow is supported.",
+  "client_progress_update": "Requirement specification: Project members upload a CSV or XLSX file to bulk-create tasks after previewing valid and invalid rows. Scope includes UI for Dropzone and Preview Table, backend validation logic, and unauthenticated user flow. Open questions: Required column headers and error download format are unspecified.",
+  "release_notes": "Release v1.0 planned: Implements File Dropzone and Preview Table UI components. Backend will enforce file size limits and return preview table with highlighted valid/invalid rows. Unauthenticated user flow is supported. Error handling for oversized files is specified but not yet deployed."
+}

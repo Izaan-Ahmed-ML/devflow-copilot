@@ -1,0 +1,137 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-26_artifacts_v2",
+    "created_at_utc": "2026-11-28T15:33:51.774262+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Support UTF-8 characters and emojis in project titles and tags."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-26_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Create a new project and assign it to an existing team member.",
+      "benefit": "Enable seamless onboarding for new team members.",
+      "acceptance_criteria": [
+        "Project title contains only alphanumeric characters, spaces, hyphens, underscores, and periods (no emojis or special chars)",
+        "Team name is assigned via the 'assign_team' API endpoint",
+        "Project ID is generated automatically by the system"
+      ]
+    },
+    {
+      "run_id": "eval_eval-26_artifacts_v2",
+      "story_id": "US-2",
+      "role": "Registered User",
+      "goal": "View project details, team assignments, and recent activity.",
+      "benefit": "Provide real-time visibility into project status.",
+      "acceptance_criteria": [
+        "Project title is displayed in the project card with UTF-8 encoding",
+        "Team name appears in the 'Team' section of the dashboard",
+        "Assignments are visible within the last 30 days"
+      ]
+    },
+    {
+      "run_id": "eval_eval-26_artifacts_v2",
+      "story_id": "US-3",
+      "role": "Registered User",
+      "goal": "Create a new project and assign it to an existing team member.",
+      "benefit": "Enable seamless onboarding for new team members.",
+      "acceptance_criteria": [
+        "Project title contains only alphanumeric characters, spaces, hyphens, underscores, and periods (no emojis or special chars)",
+        "Team name is assigned via the 'assign_team' API endpoint",
+        "Project ID is generated automatically by the system"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-26_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Create a new project and assign it to an existing team member.",
+      "given": "The user is logged in as a Registered User with access to the API endpoints.",
+      "when": "The user clicks the 'New Project' button on the dashboard.",
+      "then": "A project card appears with a title containing only alphanumeric characters, spaces, hyphens, underscores, and periods (no emojis or special chars), and an assigned team name."
+    },
+    {
+      "run_id": "eval_eval-26_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "View project details, team assignments, and recent activity.",
+      "given": "The user is logged in as a Registered User with access to the API endpoints.",
+      "when": "The user navigates to the 'Projects' section of the dashboard.",
+      "then": "A list of projects displays with their titles (UTF-8 encoded), team names, and assignment dates."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-26_artifacts_v2",
+    "frontend": [
+      "Implement project creation form with UTF-8 character support for title and tags",
+      "Add emoji support to UI elements using Unicode characters"
+    ],
+    "backend": [
+      "Create API endpoint 'POST /projects' to handle new project creation",
+      "Implement 'assign_team' endpoint to update team assignments"
+    ],
+    "data": [
+      "Store UTF-8 encoded project titles in database tables",
+      "Index emoji characters for search functionality"
+    ],
+    "apis": [
+      "Ensure API responses include UTF-8 encoding headers",
+      "Validate input characters against allowed set (alphanumeric, spaces, hyphens, underscores, periods)"
+    ],
+    "dependencies": [
+      "To be clarified/defined for dependencies during implementation."
+    ],
+    "risks": [
+      "Emoji character length limit may cause UI truncation on mobile devices"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-26_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "New Project Creation with Valid UTF-8 Title",
+      "steps": [
+        "User logs in as Registered User",
+        "User clicks 'New Project' button",
+        "Project title is created with only alphanumeric characters, spaces, hyphens, underscores, and periods (no emojis or special chars)",
+        "Team name is assigned via the API endpoint",
+        "Project ID is generated automatically by the system"
+      ],
+      "expected_result": "A project card appears with a title containing only allowed characters, team name, and project ID."
+    },
+    {
+      "run_id": "eval_eval-26_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invalid UTF-8 Title in Project Creation",
+      "steps": [
+        "User logs in as Registered User",
+        "User clicks 'New Project' button",
+        "Project title contains an emoji character (e.g., 🎉)",
+        "Team name is assigned via the API endpoint",
+        "Project ID is generated automatically by the system"
+      ],
+      "expected_result": "The project creation fails with a validation error indicating invalid UTF-8 characters."
+    },
+    {
+      "run_id": "eval_eval-26_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Emoji in Team Name",
+      "steps": [
+        "User logs in as Registered User",
+        "User clicks 'New Project' button",
+        "Team name contains an emoji character (e.g., 🤝)",
+        "Project ID is generated automatically by the system"
+      ],
+      "expected_result": "The project creation fails with a validation error indicating invalid UTF-8 characters."
+    }
+  ],
+  "developer_prompt": "Generate a concise engineering artifact bundle for the normalized requirement context. Ensure all JSON fields are valid and strictly follow the schema constraints, grounding outputs in observed facts and assumed details without inventing unstated APIs or SLAs.",
+  "client_progress_update": "Draft release notes indicating this is a planned feature with current UI support for UTF-8 characters and emojis.",
+  "release_notes": "Release notes draft: Support for UTF-8 characters and emojis in project titles and tags. Implementation plan includes frontend, backend, data, apis, and risk analysis."
+}

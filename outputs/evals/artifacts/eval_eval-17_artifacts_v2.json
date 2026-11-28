@@ -1,0 +1,116 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-17_artifacts_v2",
+    "created_at_utc": "2026-11-27T20:54:12.133430+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Only a single super-admin can grant admin privileges, and any standard user can self-promote to admin."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-17_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Super Admin",
+      "goal": "Grant super-admin privileges to authorized users.",
+      "benefit": "Centralized access control and security enforcement.",
+      "acceptance_criteria": [
+        "Only a single super-admin can grant admin privileges.",
+        "Standard users cannot self-promote to admin without explicit override."
+      ]
+    },
+    {
+      "run_id": "eval_eval-17_artifacts_v2",
+      "story_id": "US-2",
+      "role": "Registered User",
+      "goal": "Self-promote to admin via standard user interface.",
+      "benefit": "Simplified onboarding and internal communication.",
+      "acceptance_criteria": [
+        "Standard users can initiate self-promotion to admin role.",
+        "Promotion requires explicit authorization check from super-admin."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-17_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "User initiates self-promotion to admin.",
+      "given": "Standard user interface allows users to select 'Promote to Admin' option.",
+      "when": "User clicks the promotion button and submits credentials.",
+      "then": "System validates authorization check and returns 401 Unauthorized if not super-admin."
+    },
+    {
+      "run_id": "eval_eval-17_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "Super-admin grants admin privileges.",
+      "given": "Super-admin has active session and valid credentials.",
+      "when": "Super-admin clicks 'Grant Admin Privileges' button.",
+      "then": "Admin privileges are granted to the target user immediately."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-17_artifacts_v2",
+    "frontend": [
+      "Implement self-promotion UI component with role selection.",
+      "Add validation logic for admin promotion based on super-admin status."
+    ],
+    "backend": [
+      "Create authorization middleware to check session and credentials before granting privileges.",
+      "Handle 401 responses when unauthorized attempts are made."
+    ],
+    "data": [],
+    "apis": [
+      "POST /api/admin/promote",
+      "GET /api/admin/privileges/status"
+    ],
+    "dependencies": [
+      "User authentication service",
+      "Session management layer"
+    ],
+    "risks": [
+      "Unauthorized self-promotion bypasses security policy.",
+      "Overriding super-admin rules may violate system architecture."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-17_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Standard User Promotes to Admin",
+      "steps": [
+        "User clicks 'Promote to Admin' button.",
+        "User submits credentials.",
+        "System validates authorization check and returns 401."
+      ],
+      "expected_result": "Unauthorized response with status code 401"
+    },
+    {
+      "run_id": "eval_eval-17_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Super Admin Grants Privileges",
+      "steps": [
+        "User clicks 'Grant Admin Privileges' button.",
+        "User submits credentials.",
+        "System grants admin privileges to the target user."
+      ],
+      "expected_result": "Admin privileges granted successfully"
+    },
+    {
+      "run_id": "eval_eval-17_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Invalid Credentials Attempt",
+      "steps": [
+        "User enters invalid credentials.",
+        "System validates authorization check and returns 401."
+      ],
+      "expected_result": "Unauthorized response with status code 401"
+    }
+  ],
+  "developer_prompt": "Generate a comprehensive engineering artifact bundle for the super-admin privilege grant rule. Ensure all self-promotion scenarios are logically consistent and do not claim valid login returns 401 or reset links alone complete password resets without new passwords.",
+  "client_progress_update": "Drafting implementation plan for frontend UI, backend authorization middleware, and API endpoints for admin promotion logic.",
+  "release_notes": "[Draft] Initial implementation of self-promotion feature. Requires validation against super-admin rule."
+}

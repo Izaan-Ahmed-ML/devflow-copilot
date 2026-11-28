@@ -1,0 +1,167 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-20_artifacts_v2",
+    "created_at_utc": "2026-11-27T21:08:42.537561+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Implement a forgot-password reset flow."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Reset password after forgotten login attempt",
+      "benefit": "User experience improvement and security compliance",
+      "acceptance_criteria": [
+        "User can access reset link via email or phone number",
+        "Reset link is sent to the user's registered email address",
+        "User must enter new password in the form",
+        "New password cannot be the same as current password",
+        "Password confirmation field displays only the second part of the new password"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "User initiates forgot-password reset request",
+      "given": "User has forgotten their password and attempts to reset it via email or phone number",
+      "when": "The system receives a valid reset request with the user's email address",
+      "then": "A secure reset link is sent to the user's registered email address"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "User enters new password in form",
+      "given": "User has a valid email address and can access the reset page",
+      "when": "The system validates the user's email address against the registered account",
+      "then": "A secure reset link is sent to the user's registered email address"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "criterion_id": "AC-3",
+      "scenario": "User enters new password in form",
+      "given": "User has a valid email address and can access the reset page",
+      "when": "The system validates the user's email address against the registered account",
+      "then": "A secure reset link is sent to the user's registered email address"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "criterion_id": "AC-4",
+      "scenario": "User enters new password in form",
+      "given": "User has a valid email address and can access the reset page",
+      "when": "The system validates the user's email address against the registered account",
+      "then": "A secure reset link is sent to the user's registered email address"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "criterion_id": "AC-5",
+      "scenario": "User enters new password in form",
+      "given": "User has a valid email address and can access the reset page",
+      "when": "The system validates the user's email address against the registered account",
+      "then": "A secure reset link is sent to the user's registered email address"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-20_artifacts_v2",
+    "frontend": [
+      "Create a 'Forgot Password' page with input fields for email and password",
+      "Implement email validation logic to check if email exists in database",
+      "Generate secure reset link based on user's registered email address",
+      "Send reset link via email or SMS to the user"
+    ],
+    "backend": [
+      "Create endpoint to receive forgot-password request with user details",
+      "Validate email format and check for existing account in database",
+      "Generate secure reset link using hashed credentials",
+      "Send reset link to registered email address",
+      "Update user session to invalidate current password if needed"
+    ],
+    "data": [
+      "Store registered email addresses in database with unique identifier",
+      "Implement email validation service for format checking and existence verification",
+      "Generate secure reset links using hashed credentials and encryption"
+    ],
+    "apis": [
+      "POST /api/reset-password:validate - Accepts user details, validates email, returns reset link",
+      "POST /api/reset-password:send - Sends reset link to registered email address",
+      "GET /api/registered-emails - Returns list of registered email addresses"
+    ],
+    "dependencies": [
+      "Database connection pool for read operations",
+      "Email service integration (SMTP or SMS provider)",
+      "Secure token generation and storage mechanism"
+    ],
+    "risks": [
+      "Email delivery failures due to rate limiting or configuration issues",
+      "Security breach if reset link is sent to wrong email address",
+      "User confusion if reset link is not delivered within 24 hours"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Successful Reset Link Delivery",
+      "steps": [
+        "User initiates forgot-password reset request via email or phone number",
+        "System validates user's email address against registered account",
+        "Secure reset link is sent to the user's registered email address"
+      ],
+      "expected_result": "User receives a secure reset link in their inbox or SMS"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "Email Validation and Existence Check",
+      "steps": [
+        "User attempts to reset password using an invalid email address",
+        "System validates user's email address against registered account",
+        "If email does not exist, system should return appropriate error message"
+      ],
+      "expected_result": "Error message indicating that the provided email is not registered"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "positive",
+      "title": "Secure Reset Link Generation",
+      "steps": [
+        "User attempts to reset password using a valid email address",
+        "System generates secure reset link based on user's registered email",
+        "Reset link is sent to the user's registered email address"
+      ],
+      "expected_result": "Secure reset link is delivered to the user's registered email address"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Invalid Email Address Handling",
+      "steps": [
+        "User attempts to reset password using an invalid or non-existent email address",
+        "System validates user's email address against registered account"
+      ],
+      "expected_result": "Error message indicating that the provided email is not registered"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v2",
+      "case_id": "QA-5",
+      "category": "negative",
+      "title": "Invalid Email Format Handling",
+      "steps": [
+        "User attempts to reset password using an invalid email format",
+        "System validates user's email address against registered account"
+      ],
+      "expected_result": "Error message indicating that the provided email is not in a valid format"
+    }
+  ],
+  "developer_prompt": "Implement a forgot-password reset flow. Focus on secure link generation, email validation, and error handling for invalid inputs.",
+  "client_progress_update": "Initial implementation of forgot-password reset page with email input fields and reset link generation logic.",
+  "release_notes": "Phase 1: Forgot Password Reset Flow Implementation. Includes frontend UI, backend API endpoints, data layer validation, and security measures for secure link delivery."
+}

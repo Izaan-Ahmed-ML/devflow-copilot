@@ -1,0 +1,170 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-01_artifacts_v2",
+    "created_at_utc": "2026-11-27T19:38:06.316339+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Users log in with email and password, reset forgotten passwords, and lock accounts after 5 failed attempts."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "story_id": "US-01",
+      "role": "Registered User",
+      "goal": "Access the dashboard and perform login operations.",
+      "benefit": "Standard user functionality to access system resources.",
+      "acceptance_criteria": [
+        "Login with valid email and password returns 200 OK.",
+        "Logout action successfully terminates session.",
+        "Dashboard loads after successful authentication."
+      ]
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "story_id": "US-02",
+      "role": "Registered User",
+      "goal": "Reset a forgotten password using the provided link.",
+      "benefit": "Secure recovery of account credentials via email verification.",
+      "acceptance_criteria": [
+        "User receives an email with a reset link within 15 minutes.",
+        "Clicking the link triggers a password reset process.",
+        "New password is set and locked after successful completion."
+      ]
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "story_id": "US-03",
+      "role": "Registered User",
+      "goal": "Lock an account after 5 failed login attempts.",
+      "benefit": "Security enforcement against unauthorized access.",
+      "acceptance_criteria": [
+        "User receives a lockout message within 1 minute of failure.",
+        "User cannot log in until the lockout period expires.",
+        "Lockout duration is configurable via system settings."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "criterion_id": "AC-01",
+      "scenario": "Successful Login Flow",
+      "given": "User enters valid email and password into the login form.",
+      "when": "The system validates credentials and returns a successful response.",
+      "then": "The user is redirected to the dashboard with an authenticated session."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "criterion_id": "AC-02",
+      "scenario": "Password Reset Flow",
+      "given": "User enters forgotten password details in the recovery form.",
+      "when": "The system generates a time-limited email link and sends it to the user.",
+      "then": "User receives the email containing the reset link within 15 minutes."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "criterion_id": "AC-03",
+      "scenario": "Account Lockout Flow",
+      "given": "User attempts login multiple times without success.",
+      "when": "The system detects repeated failed attempts and initiates lockout.",
+      "then": "User receives a lockout message indicating the current duration."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-01_artifacts_v2",
+    "frontend": [
+      "Implement email sending service for password reset link generation.",
+      "Create UI element for login form with validation logic.",
+      "Build dashboard component with session management.",
+      "Add lockout message display to user interface."
+    ],
+    "backend": [
+      "Develop API endpoint for password reset with time-limited email delivery.",
+      "Implement rate limiting for login attempts to trigger lockout.",
+      "Create service layer for sending and validating reset links.",
+      "Handle session expiration and refresh logic."
+    ],
+    "data": [
+      "Store user credentials in secure database tables.",
+      "Maintain audit logs for failed login attempts and lockouts.",
+      "Implement email delivery queue for password reset requests."
+    ],
+    "apis": [
+      "POST /api/password-reset",
+      "GET /api/lockout-status",
+      "PUT /api/session-refresh"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Email delivery failures due to rate limiting.",
+      "Account lockout exceeding configured duration.",
+      "Security breach if reset link is intercepted."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "case_id": "QA-01",
+      "category": "positive",
+      "title": "Successful Login Validation",
+      "steps": [
+        "User enters valid email and password.",
+        "System validates credentials.",
+        "Redirect to dashboard."
+      ],
+      "expected_result": "User is redirected to the dashboard with a successful session token."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "case_id": "QA-02",
+      "category": "negative",
+      "title": "Invalid Credentials Error",
+      "steps": [
+        "User enters incorrect email and password.",
+        "System rejects login attempt.",
+        "No redirect to dashboard."
+      ],
+      "expected_result": "Error response indicating invalid credentials."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "case_id": "QA-03",
+      "category": "negative",
+      "title": "Invalid Email Format Error",
+      "steps": [
+        "User enters a non-existent email address.",
+        "System validates format and rejects login.",
+        "No redirect to dashboard."
+      ],
+      "expected_result": "Error response indicating invalid email format."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "case_id": "QA-04",
+      "category": "negative",
+      "title": "Invalid Password Error",
+      "steps": [
+        "User enters a valid-looking password but it is incorrect.",
+        "System rejects login attempt.",
+        "No redirect to dashboard."
+      ],
+      "expected_result": "Error response indicating invalid password."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v2",
+      "case_id": "QA-05",
+      "category": "negative",
+      "title": "Invalid Email Link Error",
+      "steps": [
+        "User clicks a link that does not exist.",
+        "System rejects the request.",
+        "No redirect to dashboard."
+      ],
+      "expected_result": "Error response indicating invalid email link."
+    }
+  ],
+  "developer_prompt": "Generate secure, valid JSON artifacts for the login, password reset, and lockout requirements. Ensure all acceptance criteria are met and risks are addressed in implementation plan.",
+  "client_progress_update": "Initial artifact generation completed. All user stories, given/when/then scenarios, and test cases have been drafted with non-empty IDs and criteria.",
+  "release_notes": "Artifacts generated for the evaluation artifacts v2 run. Login, password reset, and account lockout flows are now documented in the implementation plan."
+}

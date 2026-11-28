@@ -1,0 +1,104 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-22_artifacts_v1",
+    "created_at_utc": "2026-11-27T21:16:18.299322+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Workspace owners can invite new members by email."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-22_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Invite a new workspace member by email.",
+      "benefit": "Enables workspace expansion without manual intervention or API key management.",
+      "acceptance_criteria": [
+        "Email address is valid and not in use.",
+        "Member role is set to 'workspace_owner' upon acceptance.",
+        "Invite link expires after 7 days."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-22_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "New member accepted via email link.",
+      "given": "User is logged in as Registered User with no active workspace.",
+      "when": "User clicks invite button and selects 'Invite new member' from dropdown.",
+      "then": "Member account created, role set to 'workspace_owner', and invitation sent to provided email."
+    },
+    {
+      "run_id": "eval_eval-22_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "Invite link expires after 7 days.",
+      "given": "User is logged in as Registered User with active workspace.",
+      "when": "User clicks invite button and selects 'Invite new member' from dropdown.",
+      "then": "Member account created, role set to 'workspace_owner', invitation sent to provided email, but link expires after 7 days."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-22_artifacts_v1",
+    "frontend": [
+      "Create new user account with role 'workspace_owner'",
+      "Generate and send invitation email to provided address"
+    ],
+    "backend": [
+      "Create member record in workspace database",
+      "Update user role to 'workspace_owner' on success"
+    ],
+    "data": [
+      "Email content for invite link",
+      "Member account creation response"
+    ],
+    "apis": [
+      "POST /api/users (for new member creation)",
+      "GET /api/workspace/members (for role lookup)"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Email delivery failures",
+      "Duplicate member creation"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-22_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "New member created successfully with workspace_owner role.",
+      "steps": [
+        "User logs in as Registered User.",
+        "User clicks 'Invite new member' from dropdown."
+      ],
+      "expected_result": "Member account created, role set to 'workspace_owner', invitation sent."
+    },
+    {
+      "run_id": "eval_eval-22_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invite link expires after 7 days.",
+      "steps": [
+        "User logs in as Registered User with active workspace.",
+        "User clicks 'Invite new member' from dropdown."
+      ],
+      "expected_result": "Member account created, role set to 'workspace_owner', invitation sent, but link expires after 7 days."
+    },
+    {
+      "run_id": "eval_eval-22_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "positive",
+      "title": "New member created with default role 'member' (if not specified).",
+      "steps": [
+        "User logs in as Registered User.",
+        "User clicks 'Invite new member' from dropdown."
+      ],
+      "expected_result": "Member account created, role set to 'member', invitation sent."
+    }
+  ],
+  "developer_prompt": "Implement email-based workspace owner invite system. Users must create a new user account with role 'workspace_owner'. Upon acceptance, generate and send an invitation email to the provided address. Ensure member records are created in the database with the correct role. Validate that invite links expire after 7 days.",
+  "client_progress_update": "Requirement specification for Workspace Owner Invite is defined. User Stories US-1 cover goal and criteria. Implementation plan outlines frontend (create user), backend (database update, email generation), and data flow. QA cases cover positive success and negative expiration scenarios. No code implementation or deployment has occurred yet.",
+  "release_notes": "Release v1.0: Define Workspace Owner Invite functionality. Users must create a new account with role 'workspace_owner' upon invitation. Invitation links expire after 7 days. Database records created with correct role. Email delivery and validation handled in backend."
+}

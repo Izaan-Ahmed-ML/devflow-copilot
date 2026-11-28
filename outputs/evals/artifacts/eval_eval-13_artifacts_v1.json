@@ -1,0 +1,184 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-13_artifacts_v1",
+    "created_at_utc": "2026-11-27T20:27:10.589765+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Lock user accounts immediately after 3 failed login attempts, while allowing up to 10 failed attempts before any restriction."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Ensure account lockout after 3 failed attempts and allow up to 10 before restriction.",
+      "benefit": "Enforce security policies strictly without excessive delays or false positives.",
+      "acceptance_criteria": [
+        "Account locked within 3 failed attempts.",
+        "Account unlocked within 10 failed attempts.",
+        "No account lockout after 12th attempt."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "Unauthenticated User Attempting Login",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "Unauthenticated User Attempting Login (4th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 1st failure occurs.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-3",
+      "scenario": "Unauthenticated User Attempting Login (5th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 2nd failure occurs.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-4",
+      "scenario": "Unauthenticated User Attempting Login (6th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 3rd failure occurs.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-5",
+      "scenario": "Unauthenticated User Attempting Login (7th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 4th failure occurs.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-6",
+      "scenario": "Unauthenticated User Attempting Login (8th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 5th failure occurs.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-7",
+      "scenario": "Unauthenticated User Attempting Login (9th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 6th failure occurs.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-8",
+      "scenario": "Unauthenticated User Attempting Login (10th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 7th failure occurs.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-9",
+      "scenario": "Unauthenticated User Attempting Login (11th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 8th failure occurs.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-10",
+      "scenario": "Unauthenticated User Attempting Login (12th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 9th failure occurs.",
+      "then": "Account locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-11",
+      "scenario": "Unauthenticated User Attempting Login (13th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 10th failure occurs.",
+      "then": "Account unlocked after 10 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "criterion_id": "AC-12",
+      "scenario": "Unauthenticated User Attempting Login (14th Attempt)",
+      "given": "User is unauthenticated and attempting to log in.",
+      "when": "User attempts login with 0 failed attempts, then 11th failure occurs.",
+      "then": "Account unlocked after 10 failed attempts."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-13_artifacts_v1",
+    "frontend": [
+      "Implement account lockout UI component with 3/10 threshold.",
+      "Add visual feedback for locked/unlocked states."
+    ],
+    "backend": [
+      "Create authentication endpoint to track failed attempts per user.",
+      "Implement rate limiting logic to allow up to 10 failures before locking."
+    ],
+    "data": [
+      "Store login attempt history in database per user account ID.",
+      "Log lockout events with timestamp and failure count."
+    ],
+    "apis": [
+      "POST /api/auth/login",
+      "GET /api/auth/lockout"
+    ],
+    "dependencies": [
+      "Assumption: Failed attempts are tracked per user account.",
+      "Assumption: Conflicting threshold exists (3 vs 10)."
+    ],
+    "risks": [
+      "Risk of false positives if lockout logic is too aggressive.",
+      "Risk of false negatives if lockout logic is too lenient."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Positive: Account Locked After 3 Failures",
+      "steps": [
+        "User attempts login with 0 failed attempts.",
+        "User attempts login with 1st failure.",
+        "User attempts login with 2nd failure.",
+        "User attempts login with 3rd failure."
+      ],
+      "expected_result": "Account is locked after 3 failed attempts."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Negative: Account Unlocked After 10 Failures",
+      "steps": [
+        "User attempts login with 0 failed attempts.",
+        "User attempts login with 4th failure.",
+        "User attempts login with 5th failure.",
+        "User attempts login with 6th failure.",
+        "User attempts login with 7th failure.",
+        "User attempts login with 8th failure.",
+        "User attempts login with 9th failure.",
+        "User attempts login with 10th failure."
+      ],
+      "expected_result": "Account is unlocked after 10 failed attempts."
+    }
+  ],
+  "developer_prompt": "Implement account lockout logic based on observed facts: enforce immediate lock after 3 failures, allow up to 10 before restriction. Ensure distinct scenarios cover all edge cases including the conflicting threshold (3 vs 10). Validate UI feedback and backend rate limiting logic without assuming deployment status.",
+  "client_progress_update": "Requirement specification finalized with clear acceptance criteria for locked/unlocked states. Open question: Confirm that the 'unlocked after 10' scenario is fully validated against the observed facts to prevent false negatives in future runs.",
+  "release_notes": "Release notes draft for artifacts_v1. Planned scope includes frontend UI, backend API logic, and data storage. Open caveats include potential false positives/negatives regarding the conflicting threshold of 3 vs 10 failed attempts."
+}

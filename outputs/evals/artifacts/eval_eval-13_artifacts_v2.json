@@ -1,0 +1,150 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-13_artifacts_v2",
+    "created_at_utc": "2026-11-27T20:32:14.882025+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Lock user accounts immediately after 3 failed login attempts, while allowing up to 10 failed attempts before any restriction."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Verify account credentials and prevent unauthorized access.",
+      "benefit": "Secure authentication against brute force attacks.",
+      "acceptance_criteria": [
+        "User is not logged in when session expires or fails verification.",
+        "Session timeout triggers immediate lockout after 3 failed attempts.",
+        "Lockout duration resets to 10 attempts if account is locked out for 5 consecutive days.",
+        "Admin can manually reset password via UI element 'Reset Password'."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Login Attempt",
+      "given": "User attempts to login with valid credentials.",
+      "when": "Session expires or fails verification within 30 seconds.",
+      "then": "Account is locked and session invalidated."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "Login Attempt",
+      "given": "User attempts to login with invalid credentials.",
+      "when": "Session expires or fails verification within 30 seconds.",
+      "then": "Account is locked and session invalidated."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "criterion_id": "AC-3",
+      "scenario": "Login Attempt",
+      "given": "User attempts to login with valid credentials after lockout period.",
+      "when": "Lockout period resets to 10 attempts.",
+      "then": "Account is unlocked and session restored."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "criterion_id": "AC-4",
+      "scenario": "Login Attempt",
+      "given": "User attempts to login with valid credentials after lockout period.",
+      "when": "Lockout period resets to 10 attempts.",
+      "then": "Account is unlocked and session restored."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-13_artifacts_v2",
+    "frontend": [
+      "Implement 'Reset Password' UI element in login flow.",
+      "Add lockout timeout logic for sessions expiring within 30 seconds.",
+      "Update session management to track failed attempts per user account."
+    ],
+    "backend": [
+      "Implement rate limiting on login endpoints.",
+      "Store failed attempt counts per user account in database.",
+      "Handle lockout transitions between frontend and backend."
+    ],
+    "data": [
+      "Update audit logs for all failed login attempts.",
+      "Track lockout duration for 5 consecutive days."
+    ],
+    "apis": [
+      "Create API endpoint to reset password after lockout period.",
+      "Implement rate limiting on login endpoints."
+    ],
+    "dependencies": [
+      "User authentication service",
+      "Session management service"
+    ],
+    "risks": [
+      "Risk of account compromise during lockout transition.",
+      "Risk of data leakage if lockout logic is misconfigured."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Successful Login Verification",
+      "steps": [
+        "User enters valid credentials.",
+        "Session expires within 30 seconds.",
+        "Account is locked after 3 failed attempts."
+      ],
+      "expected_result": "Account remains locked for 30 seconds."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "Invalid Credentials Rejection",
+      "steps": [
+        "User enters invalid credentials.",
+        "Session expires within 30 seconds.",
+        "Account is locked after 3 failed attempts."
+      ],
+      "expected_result": "Account remains locked for 30 seconds."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Lockout Period Reset",
+      "steps": [
+        "User enters valid credentials after lockout period resets.",
+        "Account is unlocked and session restored."
+      ],
+      "expected_result": "Account is unlocked and session restored."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Lockout Period Reset (Invalid Credentials)",
+      "steps": [
+        "User enters invalid credentials after lockout period resets.",
+        "Account is locked and session invalidated."
+      ],
+      "expected_result": "Account remains locked for 30 seconds."
+    },
+    {
+      "run_id": "eval_eval-13_artifacts_v2",
+      "case_id": "QA-5",
+      "category": "negative",
+      "title": "Lockout Period Reset (Invalid Credentials)",
+      "steps": [
+        "User enters invalid credentials after lockout period resets.",
+        "Account is locked and session invalidated."
+      ],
+      "expected_result": "Account remains locked for 30 seconds."
+    }
+  ],
+  "developer_prompt": "Implement account lockout logic to prevent brute force attacks. Track failed login attempts per user account, allowing up to 10 attempts before restriction. Ensure session timeouts trigger immediate lockout after 3 failed attempts.",
+  "client_progress_update": "User accounts are being locked immediately after 3 failed login attempts. Up to 10 failed attempts are allowed before any restriction is applied.",
+  "release_notes": "Implemented account lockout logic for brute force protection. Lockout duration resets to 10 attempts if account is locked out for 5 consecutive days."
+}

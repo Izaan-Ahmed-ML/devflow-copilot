@@ -1,0 +1,115 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-09_artifacts_v2",
+    "created_at_utc": "2026-11-27T20:11:41.199405+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Send smart notifications so users don't get spammed by minor updates."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-09_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Reduce notification noise while surfacing important updates.",
+      "benefit": "Improved user experience and reduced spam.",
+      "acceptance_criteria": [
+        "Users are not notified of minor updates that do not affect their workflow.",
+        "Important updates (e.g., security patches, feature releases) are surfaced at appropriate intervals."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-09_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "User receives a notification about a minor update.",
+      "given": "User has no specific preference for what constitutes an important update.",
+      "when": "The system sends a notification containing the update details.",
+      "then": "User is not notified of the update."
+    },
+    {
+      "run_id": "eval_eval-09_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "User receives a notification about an important update.",
+      "given": "User has no specific preference for what constitutes an important update.",
+      "when": "The system sends a notification containing the update details.",
+      "then": "User is notified of the update."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-09_artifacts_v2",
+    "frontend": [
+      "Implement notification UI with clear distinction between minor and important updates.",
+      "Add user preference settings for categorization of notifications."
+    ],
+    "backend": [
+      "Design API endpoints to classify update importance based on impact or frequency.",
+      "Implement logic to filter out non-critical notifications from the queue."
+    ],
+    "data": [
+      "Store notification metadata (type, impact, frequency) in a centralized data store."
+    ],
+    "apis": [
+      "Create API endpoint for filtering notifications based on importance criteria.",
+      "Implement webhook to notify users of important updates when they are delivered."
+    ],
+    "dependencies": [
+      "User authentication service must handle notification delivery."
+    ],
+    "risks": [
+      "False positives may occur if 'minor' is defined too broadly.",
+      "Notification fatigue may lead to user annoyance with frequent minor updates."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-09_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Minor Update Notification",
+      "steps": [
+        "User opens app, receives notification about a minor update.",
+        "User confirms they do not need the update."
+      ],
+      "expected_result": "Notification is delivered but user is not notified of it."
+    },
+    {
+      "run_id": "eval_eval-09_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Important Update Notification",
+      "steps": [
+        "User opens app, receives notification about an important update.",
+        "User confirms they need the update."
+      ],
+      "expected_result": "Notification is delivered and user is notified of it."
+    },
+    {
+      "run_id": "eval_eval-09_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Boundary Case: No Update",
+      "steps": [
+        "User opens app, receives no notification.",
+        "User confirms they do not need the update."
+      ],
+      "expected_result": "No notification is delivered."
+    },
+    {
+      "run_id": "eval_eval-09_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Conflicting Preferences",
+      "steps": [
+        "User has multiple notifications for minor updates.",
+        "System must not deliver conflicting notifications."
+      ],
+      "expected_result": "Only one notification is delivered per user."
+    }
+  ],
+  "developer_prompt": "Design and implement a system to distinguish between minor and important updates. Prioritize delivering important updates while filtering out noise, ensuring users are only notified when necessary.",
+  "client_progress_update": "Initial implementation of notification UI and importance categorization logic is in progress.",
+  "release_notes": "Phase 1: Implement notification UI and basic importance filtering logic."
+}

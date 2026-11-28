@@ -1,0 +1,41 @@
+{
+  "model_name": "qwen3.5:0.8b",
+  "total_scenarios": 1,
+  "total_eval_runs": 1,
+  "summaries": {
+    "artifacts_v2": {
+      "count": 1,
+      "schema_ok_rate": 100.0,
+      "pass_rate": 100.0,
+      "avg_overall": 100.0,
+      "avg_completeness": 1.0,
+      "avg_fidelity": 1.0,
+      "avg_testability": 1.0,
+      "avg_usefulness": 1.0,
+      "failure_counts": {
+        "hallucination": 0,
+        "missing_requirement": 0,
+        "invalid_structure": 0,
+        "weak_testability": 0,
+        "poor_technical_usefulness": 0,
+        "injection_vulnerability": 0
+      }
+    }
+  },
+  "scores": [
+    {
+      "scenario_id": "EVAL-01",
+      "category": "clean",
+      "prompt_version": "artifacts_v2",
+      "ok": true,
+      "completeness": 1.0,
+      "evidence_fidelity": 1.0,
+      "testability": 1.0,
+      "usefulness": 1.0,
+      "overall_score": 100.0,
+      "passed": true,
+      "failure_categories": [],
+      "notes": []
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-32_artifacts_v1",
+    "created_at_utc": "2026-11-27T22:04:02.926721+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "combined",
+    "source_summary": "Build an invoice approval queue with search, status filtering, line-item preview, and rejection reason capture."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-32_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Create an invoice approval queue with search, status filtering, line-item preview, and rejection reason capture.",
+      "benefit": "Enable efficient invoice management for the organization.",
+      "acceptance_criteria": [
+        "Search box filters invoices by vendor or ID.",
+        "Status filter selects pending, approved, and rejected statuses.",
+        "Rejection reason field captures a specific reason when an invoice is rejected."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-32_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User searches invoices by vendor ID.",
+      "given": "Unauthenticated user attempting to access the invoice queue UI.",
+      "when": "User clicks 'Search' and types a vendor ID.",
+      "then": "A search box appears with the input field populated by the typed vendor ID."
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User filters invoices by 'Pending' status.",
+      "given": "Unauthenticated user accessing the invoice queue UI.",
+      "when": "User clicks 'Status Filter' and selects 'Pending'.",
+      "then": "The list of invoices displayed shows only pending invoices with no filtering applied."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-32_artifacts_v1",
+    "frontend": [
+      "Search Box component",
+      "Status Filter component"
+    ],
+    "backend": [
+      "API endpoint for invoice search by vendor ID",
+      "API endpoint for status filtering by pending/approved/rejected"
+    ],
+    "data": [
+      "Invoice data from database or API",
+      "Vendor and Invoice IDs for filtering"
+    ],
+    "apis": [
+      "POST /invoices/search (requires vendor ID)",
+      "GET /invoices/status-filter (select pending/approved/rejected)"
+    ],
+    "dependencies": [
+      "Assumed: Approved invoices advance to payment processing",
+      "Assumed: Role permissions for approvers vs submitters are unspecified"
+    ],
+    "risks": [
+      "Role permissions unknown for approvers vs submitters",
+      "SLA timers not specified, may cause delays in approval flow"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-32_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Search Box Input Validation",
+      "steps": [
+        "User types a valid vendor ID into the Search Box.",
+        "Input field displays the typed value."
+      ],
+      "expected_result": "The input field contains the typed vendor ID."
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "Status Filter Selection",
+      "steps": [
+        "User clicks 'Status Filter' and selects 'Pending'.",
+        "The list of invoices displays only pending items."
+      ],
+      "expected_result": "Only pending invoices are displayed in the list."
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Invalid Vendor ID Search",
+      "steps": [
+        "User attempts to search with an invalid or non-existent vendor ID.",
+        "The search box should not display the input."
+      ],
+      "expected_result": "The search box remains empty and does not display any value."
+    }
+  ],
+  "developer_prompt": "Build a queue UI for invoice approval with a Search Box to filter by vendor ID and a Status Filter to select pending/approved/rejected invoices. Ensure the rejection reason field captures a specific reason when an invoice is rejected, respecting the assumption that approved invoices advance to payment processing.",
+  "client_progress_update": "Requirement specification: Build an invoice approval queue with search, status filtering, line-item preview, and rejection reason capture. Scope includes frontend components for Search Box and Status Filter. Backend APIs defined for search and filter endpoints. Open question: Role permissions for approvers vs submitters are unspecified.",
+  "release_notes": "Release notes: Planned implementation of invoice approval queue UI with search and status filtering. Specific focus on line-item preview and rejection reason capture. Implementation plan includes frontend/backend/data/apis dependencies based on assumed details and absent_or_unclear items regarding role permissions."
+}

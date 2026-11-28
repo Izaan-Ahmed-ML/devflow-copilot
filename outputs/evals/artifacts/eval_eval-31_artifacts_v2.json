@@ -1,0 +1,121 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-31_artifacts_v2",
+    "created_at_utc": "2026-11-27T22:02:16.841150+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "combined",
+    "source_summary": "Settings page allowing users to update notification preferences."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-31_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Update notification preferences on settings page",
+      "benefit": "Enhance user experience with customizable notifications",
+      "acceptance_criteria": [
+        "User can access notification settings via Settings > Notifications",
+        "Preference changes are saved to server and applied immediately",
+        "Email toggle is functional without external API calls"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-31_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "User navigates to Settings page",
+      "given": "User is logged in and authenticated successfully",
+      "when": "User clicks the Settings icon in the top navigation bar",
+      "then": "User sees a list of notification preferences with toggle buttons"
+    },
+    {
+      "run_id": "eval_eval-31_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "User selects 'Email' preference",
+      "given": "User is logged in and authenticated successfully",
+      "when": "User clicks the Email toggle button",
+      "then": "Notification preferences are updated and saved to server"
+    },
+    {
+      "run_id": "eval_eval-31_artifacts_v2",
+      "criterion_id": "AC-3",
+      "scenario": "User selects 'Push' preference",
+      "given": "User is logged in and authenticated successfully",
+      "when": "User clicks the Push toggle button",
+      "then": "Notification preferences are updated and saved to server"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-31_artifacts_v2",
+    "frontend": [
+      "Create Settings page component with notification list UI",
+      "Implement Email Toggle component for email notifications",
+      "Implement Push Notification toggle component for push notifications"
+    ],
+    "backend": [
+      "Create API endpoint to update notification preferences",
+      "Implement server-side validation for valid inputs",
+      "Ensure database schema supports preference updates"
+    ],
+    "data": [
+      "Store user preferences in session storage or Redis",
+      "Cache notification settings for performance"
+    ],
+    "apis": [
+      "POST /api/settings/preferences",
+      "GET /api/settings/preferences/{id}"
+    ],
+    "dependencies": [
+      "User authentication service",
+      "Notification service"
+    ],
+    "risks": [
+      "Email delivery failures due to server overload",
+      "Push notification rate limiting",
+      "Data persistence issues on server restart"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-31_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "User updates notification preferences successfully",
+      "steps": [
+        "Navigate to Settings page",
+        "Select Email preference",
+        "Click toggle button",
+        "Verify changes appear in UI"
+      ],
+      "expected_result": "Notification settings are updated and saved to server"
+    },
+    {
+      "run_id": "eval_eval-31_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "User attempts invalid input (e.g., 'No' for Email)",
+      "steps": [
+        "Navigate to Settings page",
+        "Select Email preference",
+        "Click toggle button with value 'No'"
+      ],
+      "expected_result": "Error message displayed indicating invalid input"
+    },
+    {
+      "run_id": "eval_eval-31_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "User clicks toggle without authentication",
+      "steps": [
+        "Click Email toggle button",
+        "Verify no error occurs"
+      ],
+      "expected_result": "No unauthorized access to settings or data"
+    }
+  ],
+  "developer_prompt": "Create a Settings page for notification preferences. Implement email and push toggle functionality. Ensure backend validation prevents invalid inputs like 'No'.",
+  "client_progress_update": "User successfully navigated to Settings page and selected Email preference.",
+  "release_notes": "Settings page updated with Email and Push toggle functionality. Backend validation added for invalid input handling."
+}

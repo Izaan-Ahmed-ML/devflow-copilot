@@ -1,0 +1,115 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-10_artifacts_v2",
+    "created_at_utc": "2026-11-27T20:16:25.133746+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "image_only",
+    "source_summary": "Allow managers to export dashboard analytics with clean formatting."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-10_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Manager",
+      "goal": "Export dashboard analytics with clean formatting.",
+      "benefit": "Efficient data retrieval for reporting and decision-making.",
+      "acceptance_criteria": [
+        "Data exported in CSV format with headers.",
+        "Columns include Date, Metric, Value, and Summary.",
+        "No formatting errors or missing fields."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-10_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Export Data with Clean Formatting",
+      "given": "Dashboard is loaded and data is selected.",
+      "when": "Manager clicks Export Button.",
+      "then": "Clean CSV file is generated with headers and formatted values."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-10_artifacts_v2",
+    "frontend": [
+      "Create export button component with validation.",
+      "Implement CSV generation logic.",
+      "Add formatting utilities for metrics."
+    ],
+    "backend": [
+      "Build API endpoint to fetch data and format it.",
+      "Ensure data integrity during export process.",
+      "Handle errors gracefully without crashing."
+    ],
+    "data": [
+      "Design schema for Date, Metric, Value, Summary columns.",
+      "Implement date range filtering logic.",
+      "Ensure data types match requirements."
+    ],
+    "apis": [
+      "Create REST API to expose export functionality.",
+      "Add authentication middleware if needed.",
+      "Implement pagination for large datasets."
+    ],
+    "dependencies": [
+      "External libraries (e.g., Chart.js, D3) for visualization."
+    ],
+    "risks": [
+      "Data corruption during export process.",
+      "Performance issues with large datasets."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-10_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Export Works Correctly",
+      "steps": [
+        "Click Export Button.",
+        "Verify CSV file downloads successfully.",
+        "Check headers are present and correct."
+      ],
+      "expected_result": "Clean CSV with headers and formatted data."
+    },
+    {
+      "run_id": "eval_eval-10_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Export Fails Without Data",
+      "steps": [
+        "Click Export Button.",
+        "Verify no error message appears.",
+        "Check if file is generated."
+      ],
+      "expected_result": "No error, but no data file generated."
+    },
+    {
+      "run_id": "eval_eval-10_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Export Contains Formatting Errors",
+      "steps": [
+        "Click Export Button.",
+        "Verify CSV contains missing or malformed fields."
+      ],
+      "expected_result": "File generated but contains errors."
+    },
+    {
+      "run_id": "eval_eval-10_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Export Uses Invalid Date Format",
+      "steps": [
+        "Click Export Button.",
+        "Verify date column is in YYYY-MM-DD format."
+      ],
+      "expected_result": "Date column is in correct format."
+    }
+  ],
+  "developer_prompt": "Generate clean CSV export for dashboard analytics with proper headers and formatting. Ensure data integrity during the export process.",
+  "client_progress_update": "Export functionality is being implemented and tested. Data quality is currently verified.",
+  "release_notes": "Initial implementation of export button and CSV generation logic. Testing completed. No critical bugs found."
+}

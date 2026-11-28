@@ -1,0 +1,122 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-24_artifacts_v2",
+    "created_at_utc": "2026-11-28T15:31:57.522097+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Add dark mode toggle."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-24_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Enable dark mode toggle functionality.",
+      "benefit": "Enhanced visual consistency and accessibility across the application.",
+      "acceptance_criteria": [
+        "Dark mode toggle button appears in header or sidebar.",
+        "Dark mode toggle button is enabled by default when system prefers dark mode.",
+        "Dark mode toggle button is disabled when system prefers light mode.",
+        "Dark mode toggle state persists across page reloads and browser refreshes.",
+        "Dark mode toggle can be toggled via keyboard shortcut (Ctrl+Shift+D) or mouse click."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-24_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "System prefers dark mode.",
+      "given": "The system is configured to use a dark theme by default.",
+      "when": "The user interacts with the application without explicitly enabling light mode.",
+      "then": "The dark mode toggle button appears in the UI and remains enabled until explicitly toggled to light mode."
+    },
+    {
+      "run_id": "eval_eval-24_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "System prefers light mode.",
+      "given": "The system is configured to use a light theme by default.",
+      "when": "The user interacts with the application without explicitly enabling dark mode.",
+      "then": "The dark mode toggle button appears in the UI and remains disabled until explicitly toggled to dark mode."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-24_artifacts_v2",
+    "frontend": [
+      "Create a new HTML component for the theme toggle button.",
+      "Implement CSS variables for light and dark themes.",
+      "Add JavaScript logic to manage theme state based on user preference."
+    ],
+    "backend": [
+      "Update API endpoint to accept theme preference as a parameter.",
+      "Implement server-side logic to determine and apply the appropriate theme color scheme.",
+      "Ensure theme persistence is handled correctly in the database."
+    ],
+    "data": [
+      "Update system configuration to store user theme preference in local storage or session state."
+    ],
+    "apis": [
+      "Create new API endpoint for theme preference management."
+    ],
+    "dependencies": [
+      "Existing theme library integration",
+      "CSS framework dependencies"
+    ],
+    "risks": [
+      "Theme persistence issues if localStorage is cleared.",
+      "API rate limiting during theme changes."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-24_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Dark mode toggle button appears in header when system prefers dark mode.",
+      "steps": [
+        "User opens application with default dark theme.",
+        "User clicks the 'Toggle Dark Mode' button.",
+        "Button should remain enabled and visible."
+      ],
+      "expected_result": "The toggle button is enabled and visible."
+    },
+    {
+      "run_id": "eval_eval-24_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Dark mode toggle button appears in UI when system prefers light mode.",
+      "steps": [
+        "User opens application with default light theme.",
+        "User clicks the 'Toggle Dark Mode' button.",
+        "Button should remain disabled and invisible."
+      ],
+      "expected_result": "The toggle button is disabled and invisible."
+    },
+    {
+      "run_id": "eval_eval-24_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "positive",
+      "title": "Dark mode toggle state persists across page reloads.",
+      "steps": [
+        "User opens application with dark theme, toggles it, then closes and reopens the page.",
+        "Verify button remains enabled after page refresh."
+      ],
+      "expected_result": "The toggle button remains enabled after page refresh."
+    },
+    {
+      "run_id": "eval_eval-24_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Dark mode toggle state persists across browser refreshes.",
+      "steps": [
+        "User opens application with dark theme, toggles it, then closes and reopens the page in a different browser instance.",
+        "Verify button remains enabled after page refresh."
+      ],
+      "expected_result": "The toggle button remains enabled after page refresh."
+    }
+  ],
+  "developer_prompt": "Create a dark mode toggle UI component with JavaScript state management for theme preference handling.",
+  "client_progress_update": "Initial implementation of theme toggle logic and CSS variables.",
+  "release_notes": "Add dark mode toggle functionality to the application. Ensure theme persistence across sessions and page reloads."
+}

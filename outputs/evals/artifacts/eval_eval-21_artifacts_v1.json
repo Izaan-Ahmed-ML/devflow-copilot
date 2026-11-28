@@ -1,0 +1,102 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-21_artifacts_v1",
+    "created_at_utc": "2026-11-27T21:11:40.342913+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Allow support agents to issue refunds on paid orders."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-21_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Verify refund eligibility and process payment for a paid order.",
+      "benefit": "Ensure refunds are issued correctly to prevent fraud or processing errors.",
+      "acceptance_criteria": [
+        "User can select an eligible order from the list.",
+        "User clicks 'Request Refund' and is redirected to the refund form.",
+        "User enters a valid amount for the refund."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-21_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "Login and Select Order",
+      "given": "User is logged in as Registered User.",
+      "when": "User selects an eligible order from the list.",
+      "then": "User is redirected to the refund form."
+    },
+    {
+      "run_id": "eval_eval-21_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "Enter Refund Amount",
+      "given": "User is on the refund form.",
+      "when": "User enters a valid amount for the refund.",
+      "then": "Refund status updates to 'Pending' and user sees confirmation."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-21_artifacts_v1",
+    "frontend": [
+      "Order List View",
+      "Refund Form"
+    ],
+    "backend": [
+      "Payment Gateway Integration",
+      "Refund Logic Service"
+    ],
+    "data": [
+      "User Order History",
+      "Payment Records"
+    ],
+    "apis": [
+      "POST /orders/refund",
+      "GET /payment/records"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Partial vs full refund support rules are unspecified.",
+      "Ledger reversal rules are not fully defined."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-21_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Successful Refund Submission",
+      "steps": [
+        "User selects an eligible order.",
+        "User enters a valid refund amount."
+      ],
+      "expected_result": "Refund status updates to 'Pending' and user sees confirmation."
+    },
+    {
+      "run_id": "eval_eval-21_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invalid Amount Refund",
+      "steps": [
+        "User enters an invalid amount for the refund."
+      ],
+      "expected_result": "Refund status remains 'Pending' and user is informed of the error."
+    },
+    {
+      "run_id": "eval_eval-21_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Unauthenticated User Attempt",
+      "steps": [
+        "User attempts to request a refund without authentication."
+      ],
+      "expected_result": "Refund status remains 'Pending' and user is informed of the error."
+    }
+  ],
+  "developer_prompt": "Implement support agent functionality to issue refunds on paid orders. Ensure agents can select eligible orders, enter valid refund amounts, and update payment records. Address open gaps regarding partial/full refund rules and ledger reversal mechanics.",
+  "client_progress_update": "Requirement specification for 'Allow support agents to issue refunds on paid orders' is drafted. Scope includes frontend UI elements and backend API endpoints. Open questions include specific refund window definitions and ledger reversal rules.",
+  "release_notes": "Release notes draft: Refund issuance feature planned for eval_eval-21_artifacts_v1. Implementation plan includes frontend (Order List, Refund Form) and backend (Payment Gateway, Refund Logic). Risks identified: partial/full refund support rules and ledger reversal rules are unspecified."
+}

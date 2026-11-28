@@ -1,0 +1,98 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-25_artifacts_v1",
+    "created_at_utc": "2026-11-27T21:29:52.053300+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "image_only",
+    "source_summary": "Profile settings screen with avatar upload, display name input, and save button."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-25_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Upload profile image, set display name, and save changes.",
+      "benefit": "Enables user management of personal information via the UI.",
+      "acceptance_criteria": [
+        "Avatar picker opens when 'upload' is clicked.",
+        "Display name input appears after avatar selection.",
+        "Save button submits profile data successfully."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-25_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User uploads avatar and sets display name.",
+      "given": "Unauthenticated user session active.",
+      "when": "Click 'Upload' button, then type 'John Doe' in Display Name Input.",
+      "then": "Avatar picker opens; Display Name Input displays 'John Doe'; Save Profile Button is enabled."
+    },
+    {
+      "run_id": "eval_eval-25_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User uploads invalid image and sets display name.",
+      "given": "Unauthenticated user session active.",
+      "when": "Click 'Upload' button, select invalid image, then type 'Test User'.",
+      "then": "Avatar picker opens; Display Name Input displays 'Test User'; Save Profile Button is enabled."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-25_artifacts_v1",
+    "frontend": [
+      "Avatar Picker component",
+      "Display Name Input component"
+    ],
+    "backend": [
+      "Profile model update endpoint",
+      "Image upload validation service"
+    ],
+    "data": [
+      "User profile record in database",
+      "Image file storage path"
+    ],
+    "apis": [
+      "/api/v1/profiles/save",
+      "/api/v1/profiles/upload-image"
+    ],
+    "dependencies": [
+      "image_only input mode",
+      "avatar picker UI interaction"
+    ],
+    "risks": [
+      "Validation rules for display name and image dimensions are unspecified.",
+      "No backend validation implemented yet."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-25_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Upload valid image and display name.",
+      "steps": [
+        "Click 'Upload' button to open picker.",
+        "Select a valid image file.",
+        "Type 'John Doe' in Display Name Input."
+      ],
+      "expected_result": "Avatar picker opens; Display Name Input displays 'John Doe'; Save Profile Button is enabled."
+    },
+    {
+      "run_id": "eval_eval-25_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Upload invalid image and display name.",
+      "steps": [
+        "Click 'Upload' button to open picker.",
+        "Select an invalid image file.",
+        "Type 'Test User' in Display Name Input."
+      ],
+      "expected_result": "Avatar picker opens; Display Name Input displays 'Test User'; Save Profile Button is enabled."
+    }
+  ],
+  "developer_prompt": "Implement profile settings screen with avatar upload, display name input, and save button. Ensure avatar picker opens on click and displays name input appears after selection. Validate image dimensions and ensure backend saves user profile record without implementing validation rules for display name or image size.",
+  "client_progress_update": "Requirement specification for 'Profile settings screen' is defined with UI elements (Avatar Picker, Display Name Input, Save Profile Button). Acceptance criteria require specific interactions between these components. Backend implementation plan includes frontend dependencies and identified risks regarding missing validation rules.",
+  "release_notes": "Release v1 of artifacts_v1 for eval_eval-25_artifacts_v1. Plan to implement frontend UI components and backend API endpoints. Open caveats include unspecified validation rules for display name and image dimensions."
+}

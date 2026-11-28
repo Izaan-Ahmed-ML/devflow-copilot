@@ -5,7 +5,7 @@ import urllib.request
 import uuid
 from pathlib import Path
 from typing import Any, Dict, Optional
-
+from prompts import artifacts_v1, artifacts_v2
 from prompts.artifacts_v1 import PROMPT_VERSION, build_artifacts_prompt
 from schemas.artifacts import (
     ArtifactGenerationResult,
@@ -177,12 +177,59 @@ def export_artifacts_files(
     return str(json_file), str(md_file)
 
 
+def _stringify_cell(val: Any) -> str:
+    if isinstance(val, str):
+        return val.strip()
+    if isinstance(val, (list, dict)):
+        return json.dumps(val, ensure_ascii=False)
+    return "" if val is None else str(val).strip()
+
+
+def _normalize_bundle_payload(data: Dict[str, Any]) -> Dict[str, Any]:
+    if not isinstance(data, dict):
+        return data
+
+    # Ensure top-level string fields exist as non-empty strings if omitted
+    if not str(data.get("developer_prompt") or "").strip():
+        data["developer_prompt"] = "Implement the requested feature following project standards and open unknowns."
+    if not str(data.get("client_progress_update") or "").strip():
+        data["client_progress_update"] = "Draft engineering plan prepared; open requirements and risks flagged for review."
+    if not str(data.get("release_notes") or "").strip():
+        data["release_notes"] = "Draft release notes: scoped items outlined; pending final verification."
+
+    # Ensure implementation_plan sub-lists are non-empty lists of strings
+    plan = data.get("implementation_plan")
+    if not isinstance(plan, dict):
+        plan = {}
+    plan_keys = ["frontend", "backend", "data", "apis", "dependencies", "risks"]
+    for key in plan_keys:
+        raw_list = plan.get(key)
+        if not isinstance(raw_list, list):
+            cleaned_items = [_stringify_cell(raw_list)] if raw_list not in (None, "") else []
+        else:
+            cleaned_items = [s for s in (_stringify_cell(x) for x in raw_list) if s]
+        if not cleaned_items:
+            cleaned_items = [f"To be clarified/defined for {key} during implementation."]
+        plan[key] = cleaned_items
+    data["implementation_plan"] = plan
+
+    # Coerce qa_test_cases.expected_result to a string if the model returned a list/dict
+    qa_cases = data.get("qa_test_cases")
+    if isinstance(qa_cases, list):
+        for case in qa_cases:
+            if isinstance(case, dict) and "expected_result" in case:
+                if not isinstance(case["expected_result"], str):
+                    case["expected_result"] = _stringify_cell(case["expected_result"]) or "Expected behavior verified."
+
+    return data
+
 def generate_artifacts(
     context: NormalizedRequirementContext,
     model_name: str = DEFAULT_MODEL,
     ollama_url: str = DEFAULT_OLLAMA_URL,
     output_dir: Optional[Union[str, Path]] = "outputs/artifacts",
     run_id: Optional[str] = None,
+    prompt_version: str = "artifacts_v1"
 ) -> ArtifactGenerationResult:
     """Generate, validate, and optionally export Day 3 engineering artifacts."""
     started_at = time.perf_counter()
@@ -197,17 +244,23 @@ def generate_artifacts(
             duration_seconds=elapsed,
             error="Invalid context: 'summary' must be non-empty.",
         )
+    if prompt_version == "artifacts_v2":
+        prompt_mod = artifacts_v2
+    elif prompt_version == "artifacts_v1":
+        prompt_mod = artifacts_v1   
+    else:
+        raise ValueError(f"Unsupported prompt_version: {prompt_version}")
 
     run_meta = GenerationRunMetadata(
         run_id=active_run_id,
         model_name=model_name,
-        prompt_version=PROMPT_VERSION,
+        prompt_version=prompt_mod.PROMPT_VERSION,
         source_input_mode=context.input_mode,
         source_summary=context.summary,
     )
 
     try:
-        messages = build_artifacts_prompt(context=context, run_meta=run_meta)
+        messages = prompt_mod.build_artifacts_prompt(context=context, run_meta=run_meta)
         raw_content = _call_ollama_chat(messages=messages, model_name=model_name, ollama_url=ollama_url)
 
         parsed_json = json.loads(raw_content)
@@ -216,7 +269,11 @@ def generate_artifacts(
 
         parsed_json["run_metadata"] = run_meta.model_dump()
         _enforce_run_id_consistency(parsed_json, active_run_id)
-
+ 
+        parsed_json["run_metadata"] = run_meta.model_dump()
+        _enforce_run_id_consistency(parsed_json, active_run_id)
+        parsed_json = _normalize_bundle_payload(parsed_json)
+        
         bundle = EngineeringArtifactBundle.model_validate(parsed_json)
 
         json_path: Optional[str] = None

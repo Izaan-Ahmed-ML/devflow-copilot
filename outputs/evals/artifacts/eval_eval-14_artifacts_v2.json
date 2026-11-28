@@ -1,0 +1,150 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-14_artifacts_v2",
+    "created_at_utc": "2026-11-27T20:38:06.892229+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Allow full offline editing of invoices with zero network, while requiring live server validation on every keystroke."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "story_id": "US-01",
+      "role": "Registered User",
+      "goal": "Create and edit invoices offline without network connectivity.",
+      "benefit": "Offline editing capability for invoice management.",
+      "acceptance_criteria": [
+        "Drafts are saved locally with no network dependency.",
+        "User can view existing drafts without internet access.",
+        "New drafts appear immediately upon creation.",
+        "No external API calls required during draft creation."
+      ]
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "story_id": "US-02",
+      "role": "Registered User",
+      "goal": "Perform live validation of keystrokes on the server side.",
+      "benefit": "Server-side validation ensures data integrity and security during interaction.",
+      "acceptance_criteria": [
+        "All user inputs are validated against server rules immediately.",
+        "Error messages are displayed to the user without network delay.",
+        "Validation logic is independent of client state."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Create New Invoice Draft",
+      "given": "User has an active account and no draft exists for the invoice.",
+      "when": "User initiates a new invoice creation request via the UI.",
+      "then": "A draft is created in the local database with all fields populated, ready for offline editing."
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "View Existing Drafts",
+      "given": "User has an active account and at least one draft exists.",
+      "when": "User navigates to the invoice management dashboard.",
+      "then": "The user can view all existing drafts, including those with pending changes."
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "criterion_id": "AC-3",
+      "scenario": "Edit Draft Fields",
+      "given": "User has an active account and a draft exists.",
+      "when": "User selects a field in the draft view and begins editing.",
+      "then": "The user can modify fields locally without requiring network connection to save changes."
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "criterion_id": "AC-4",
+      "scenario": "Cancel Draft",
+      "given": "User has an active account and a draft exists.",
+      "when": "User clicks the cancel option on the draft view.",
+      "then": "The draft is removed from the local database without network dependency."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-14_artifacts_v2",
+    "frontend": [
+      "Create offline editor UI component with local storage integration.",
+      "Implement inline validation logic for all user inputs.",
+      "Add error handling that does not trigger network requests."
+    ],
+    "backend": [
+      "Implement server-side validation middleware on every request.",
+      "Handle validation errors locally without database writes.",
+      "Ensure draft persistence is local-only."
+    ],
+    "data": [
+      "Store drafts in local database with versioning for offline updates.",
+      "Cache draft data to reduce network overhead during offline sessions."
+    ],
+    "apis": [],
+    "dependencies": [
+      "Local storage library (e.g., LocalStorage, IndexedDB)",
+      "Offline editing UI framework"
+    ],
+    "risks": [
+      "Potential data loss if local cache is corrupted.",
+      "Validation errors may cause user frustration without network."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Create New Draft (No Network)",
+      "steps": [
+        "User opens invoice management UI.",
+        "User creates a new draft without internet connection.",
+        "Draft is saved locally with all fields populated."
+      ],
+      "expected_result": "Draft created successfully in local database."
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "View Drafts (No Network)",
+      "steps": [
+        "User navigates to invoice management dashboard.",
+        "User views existing draft without internet connection.",
+        "Draft is visible in the list."
+      ],
+      "expected_result": "Draft view displays successfully without network."
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Cancel Draft (No Network)",
+      "steps": [
+        "User attempts to cancel a draft.",
+        "User does not have internet connection.",
+        "Draft is removed from local database."
+      ],
+      "expected_result": "Draft is removed without network dependency."
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Edit Draft Fields (No Network)",
+      "steps": [
+        "User attempts to edit a draft field.",
+        "User does not have internet connection.",
+        "Field is modified locally."
+      ],
+      "expected_result": "Field modification occurs without network dependency."
+    }
+  ],
+  "developer_prompt": "Generate valid offline editing UI and server-side validation logic for invoice management, ensuring drafts persist locally while rejecting all network-dependent operations.",
+  "client_progress_update": "Drafts are being created and validated locally. No external API calls required during draft creation or view/editing phases.",
+  "release_notes": "Implemented offline editing capability with local storage integration.\nAdded server-side validation middleware for all keystroke inputs.\nError handling implemented without network dependency."
+}

@@ -1,0 +1,110 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-30_artifacts_v1",
+    "created_at_utc": "2026-11-27T21:55:21.774298+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Add discount code validation at cart checkout."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-30_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Verify discount codes are accepted at checkout.",
+      "benefit": "Ensure valid codes prevent cart abandonment and enforce integrity.",
+      "acceptance_criteria": [
+        "User enters a valid 5-digit code with no spaces or special chars.",
+        "User enters an expired code (e.g., '2026-11-27') and receives error message.",
+        "User enters a non-existent code and receives error message."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-30_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User enters a valid 5-digit code at checkout.",
+      "given": "User is logged in as Registered User without authentication.",
+      "when": "User types 'ABC123' into the discount field and clicks 'Add to Cart'.",
+      "then": "Cart displays 'Discount code ABC123 is valid. Proceeding...' message."
+    },
+    {
+      "run_id": "eval_eval-30_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User enters an expired discount code at checkout.",
+      "given": "User is logged in as Registered User without authentication.",
+      "when": "User types '2026-11-27' into the discount field and clicks 'Add to Cart'.",
+      "then": "Cart displays 'Discount code 2026-11-27 is invalid. Please try again.' error message."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-30_artifacts_v1",
+    "frontend": [
+      "Add discount field to checkout page.",
+      "Implement validation logic for numeric codes only."
+    ],
+    "backend": [
+      "Create endpoint to validate code format and validity.",
+      "Store validated codes in database."
+    ],
+    "data": [
+      "Discount codes table with 'code', 'validity_date', 'min_order' columns.",
+      "Cart items table linking discount field to cart items."
+    ],
+    "apis": [
+      "POST /api/checkout/discount",
+      "GET /api/cart/items?discount_code={code}"
+    ],
+    "dependencies": [
+      "Assumption: Discount codes have validity rules such as expiration or minimum order.",
+      "Assumption: Stacking rules and error messages for invalid/expired codes are unspecified."
+    ],
+    "risks": [
+      "Risk: Invalid/expired code handling is not specified, leading to potential cart abandonment.",
+      "Risk: Error message clarity may vary based on implementation details."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-30_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Valid code accepted at checkout.",
+      "steps": [
+        "User enters 'ABC123' into discount field.",
+        "User clicks 'Add to Cart'.",
+        "Expected result: Cart displays 'Discount code ABC123 is valid. Proceeding...' message."
+      ],
+      "expected_result": "Cart displays 'Discount code ABC123 is valid. Proceeding...' message."
+    },
+    {
+      "run_id": "eval_eval-30_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Expired code rejected at checkout.",
+      "steps": [
+        "User enters '2026-11-27' into discount field.",
+        "User clicks 'Add to Cart'.",
+        "Expected result: Cart displays 'Discount code 2026-11-27 is invalid. Please try again.' error message."
+      ],
+      "expected_result": "Cart displays 'Discount code 2026-11-27 is invalid. Please try again.' error message."
+    },
+    {
+      "run_id": "eval_eval-30_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Non-existent code rejected at checkout.",
+      "steps": [
+        "User enters '99999' into discount field.",
+        "User clicks 'Add to Cart'.",
+        "Expected result: Cart displays 'Discount code 99999 is invalid. Please try again.' error message."
+      ],
+      "expected_result": "Cart displays 'Discount code 99999 is invalid. Please try again.' error message."
+    }
+  ],
+  "developer_prompt": "Implement discount code validation at cart checkout. Validate that codes are numeric only and check expiration or minimum order constraints. Ensure clear error messages for invalid/expired codes to prevent cart abandonment. Address unspecified stacking rules and error message details in implementation plan.",
+  "client_progress_update": "Requirement specification is complete. Frontend UI element added. Backend API endpoints defined. QA test cases drafted with positive (valid code acceptance) and negative (invalid/expired rejection) scenarios. Implementation plan includes frontend/backend/data/apis dependencies and identified risks regarding error message clarity.",
+  "release_notes": "Release v1.0: Added discount code validation at cart checkout. Validated numeric codes only and enforced expiration/minimum order rules. Error messages for invalid/expired codes now clearly indicate rejection. Open caveats: Stacking rules and specific error message details remain unspecified in assumptions."
+}

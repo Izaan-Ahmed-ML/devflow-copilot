@@ -1,0 +1,118 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-18_artifacts_v2",
+    "created_at_utc": "2026-11-27T20:58:39.366954+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Add an attachment upload feature to support tickets."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-18_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Upload attachments to support tickets.",
+      "benefit": "Support ticket management and documentation.",
+      "acceptance_criteria": [
+        "User can upload a file via the UI.",
+        "File type is validated (e.g., PDF, DOCX).",
+        "Max file size is enforced (e.g., 10MB).",
+        "Upload fails if virus/malware detected."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-18_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "User uploads a valid PDF ticket attachment.",
+      "given": "User has a ticket with an attachment file.",
+      "when": "File is uploaded via the UI.",
+      "then": "Attachment is stored in the system and accessible for review."
+    },
+    {
+      "run_id": "eval_eval-18_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "User uploads a file exceeding max size limit.",
+      "given": "User has a ticket with an attachment file.",
+      "when": "File is uploaded via the UI.",
+      "then": "Upload fails immediately due to validation error."
+    },
+    {
+      "run_id": "eval_eval-18_artifacts_v2",
+      "criterion_id": "AC-3",
+      "scenario": "User uploads a virus/malware file without antivirus scan.",
+      "given": "User has a ticket with an attachment file.",
+      "when": "File is uploaded via the UI.",
+      "then": "Upload fails due to security violation."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-18_artifacts_v2",
+    "frontend": [
+      "Create upload component with file input and validation logic.",
+      "Implement server-side validation for file types and size.",
+      "Add virus detection module to check uploaded files."
+    ],
+    "backend": [
+      "Create API endpoint for file uploads.",
+      "Implement CORS configuration for frontend access.",
+      "Add security headers for sensitive data."
+    ],
+    "data": [
+      "Store uploaded attachments in database with metadata.",
+      "Update ticket status if attachment is approved."
+    ],
+    "apis": [
+      "POST /api/tickets/upload",
+      "GET /api/tickets/{id}/attachments"
+    ],
+    "dependencies": [
+      "Existing ticket CRUD operations",
+      "File upload service layer"
+    ],
+    "risks": [
+      "High file size limits may restrict user productivity.",
+      "Virus scan requires external API access."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-18_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Valid attachment upload succeeds.",
+      "steps": [
+        "User uploads a valid PDF ticket attachment.",
+        "File is validated and stored successfully."
+      ],
+      "expected_result": "Attachment appears in the ticket details with metadata."
+    },
+    {
+      "run_id": "eval_eval-18_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invalid file type rejected.",
+      "steps": [
+        "User uploads a DOCX file (not PDF).",
+        "File is rejected due to validation error."
+      ],
+      "expected_result": "Upload fails with clear error message."
+    },
+    {
+      "run_id": "eval_eval-18_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Malicious file detected and blocked.",
+      "steps": [
+        "User uploads a known virus/malware file.",
+        "File is rejected due to security violation."
+      ],
+      "expected_result": "Upload fails with security warning."
+    }
+  ],
+  "developer_prompt": "Create an attachment upload feature for tickets. Implement frontend UI, backend API validation (file types, size), and virus detection logic. Ensure secure storage and error handling.",
+  "client_progress_update": "Attached file upload feature is being implemented in the frontend layer.",
+  "release_notes": "Add attachment upload support to ticket management system."
+}

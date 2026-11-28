@@ -1,0 +1,115 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-23_artifacts_v1",
+    "created_at_utc": "2026-11-27T21:20:12.516967+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Schedule a recurring weekly summary email for active projects."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-23_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Receive weekly summary email for active projects.",
+      "benefit": "Ensure active project visibility and timely updates.",
+      "acceptance_criteria": [
+        "Email sent to registered users within 24 hours of schedule start.",
+        "No duplicate emails sent to the same user on consecutive days.",
+        "Weekly summary includes only active projects, not inactive ones."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-23_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User receives weekly summary email",
+      "given": "Registered user with active project list.",
+      "when": "Weekly schedule starts and user logs in.",
+      "then": "Email containing active projects is sent to registered user."
+    },
+    {
+      "run_id": "eval_eval-23_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User receives duplicate email",
+      "given": "Registered user with active project list.",
+      "when": "Weekly schedule starts and user logs in.",
+      "then": "No duplicate emails are sent to the same registered user."
+    },
+    {
+      "run_id": "eval_eval-23_artifacts_v1",
+      "criterion_id": "AC-3",
+      "scenario": "User receives inactive project email",
+      "given": "Registered user with active project list.",
+      "when": "Weekly schedule starts and user logs in.",
+      "then": "Email containing only active projects is sent to registered user."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-23_artifacts_v1",
+    "frontend": [
+      "Create email template with project list and subject line.",
+      "Implement email service for sending scheduled emails."
+    ],
+    "backend": [
+      "Create API endpoint to fetch active projects.",
+      "Implement cron job or scheduler to trigger weekly schedule."
+    ],
+    "data": [
+      "Store active projects in database for retrieval.",
+      "Maintain user list for recipient validation."
+    ],
+    "apis": [
+      "POST /projects/active",
+      "GET /projects/active"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Email service may fail during scheduled runs.",
+      "Database connection timeout during peak hours."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-23_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Weekly summary email sent successfully",
+      "steps": [
+        "User logs in as registered user.",
+        "Schedule starts at 09:00 AM UTC.",
+        "Email template is generated and sent."
+      ],
+      "expected_result": "Registered user receives weekly summary email containing active projects."
+    },
+    {
+      "run_id": "eval_eval-23_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Duplicate emails sent to same user",
+      "steps": [
+        "User logs in as registered user.",
+        "Schedule starts at 09:00 AM UTC.",
+        "Email is generated and sent."
+      ],
+      "expected_result": "No duplicate emails are sent to the same registered user."
+    },
+    {
+      "run_id": "eval_eval-23_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Inactive project email included in summary",
+      "steps": [
+        "User logs in as registered user.",
+        "Schedule starts at 09:00 AM UTC.",
+        "Email is generated and sent."
+      ],
+      "expected_result": "Email contains only active projects, not inactive ones."
+    }
+  ],
+  "developer_prompt": "Generate a weekly summary email for active projects. The email must be sent to registered users within 24 hours of the schedule start. Ensure no duplicate emails are sent to the same user on consecutive days. Include only active projects in the summary, not inactive ones. Handle timezone handling and retry behavior based on absent_or_unclear factors.",
+  "client_progress_update": "Requirement specification for recurring weekly summary email is defined with acceptance criteria for successful delivery, non-duplicate sending, and exclusion of inactive projects. Implementation plan outlines frontend template and backend API endpoints. Open questions include specific timezone handling, recipient list management, and retry behavior configuration.",
+  "release_notes": "Release v1.0 includes specification for recurring weekly summary email for active projects. No code implementation or deployment details provided. Requires user stories, acceptance criteria, and QA test cases to be finalized before release."
+}

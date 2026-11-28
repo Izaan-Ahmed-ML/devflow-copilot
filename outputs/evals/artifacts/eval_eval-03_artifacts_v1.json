@@ -1,0 +1,103 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-03_artifacts_v1",
+    "created_at_utc": "2026-11-27T19:43:03.415474+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Users enter a 6-digit TOTP code from an authenticator app after password sign-in."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-03_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Verify TOTP code after successful password authentication",
+      "benefit": "Ensure device integrity and prevent unauthorized access to stored credentials",
+      "acceptance_criteria": [
+        "User successfully signs in with provided credentials",
+        "User enters 6-digit TOTP code from authenticator app",
+        "System validates code against stored secret"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-03_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "Login and TOTP Verification",
+      "given": "User is unauthenticated (no password) or has a backup recovery code",
+      "when": "User enters 6-digit TOTP code from authenticator app",
+      "then": "System validates code against stored secret and confirms successful authentication"
+    },
+    {
+      "run_id": "eval_eval-03_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "Code Entry Failure Handling",
+      "given": "User enters invalid or expired TOTP code",
+      "when": "System rejects entry and displays error message",
+      "then": "Error message indicates code is invalid, not a system failure"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-03_artifacts_v1",
+    "frontend": [
+      "OTP Code Input Field"
+    ],
+    "backend": [
+      "TOTP Secret Storage Service"
+    ],
+    "data": [
+      "Stored TOTP Secrets"
+    ],
+    "apis": [
+      "POST /auth/login",
+      "POST /auth/verify_code"
+    ],
+    "dependencies": [
+      "Assumed backup recovery codes at enrollment"
+    ],
+    "risks": [
+      "Grace period for clock drift and device enrollment flow unspecified",
+      "Backup code validity not explicitly defined"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-03_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Successful Login with Valid TOTP Code",
+      "steps": [
+        "User enters 6-digit TOTP code from authenticator app",
+        "System validates code against stored secret"
+      ],
+      "expected_result": "Authentication successful, user redirected to dashboard"
+    },
+    {
+      "run_id": "eval_eval-03_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invalid TOTP Code Rejected",
+      "steps": [
+        "User enters 6-digit TOTP code from authenticator app",
+        "System rejects entry with error message"
+      ],
+      "expected_result": "Error message indicates code is invalid"
+    },
+    {
+      "run_id": "eval_eval-03_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Missing Backup Recovery Code",
+      "steps": [
+        "User enters 6-digit TOTP code from authenticator app",
+        "System rejects entry with error message"
+      ],
+      "expected_result": "Error message indicates missing or invalid backup recovery code"
+    }
+  ],
+  "developer_prompt": "Implement frontend OTP input field and backend TOTP secret storage service. Ensure graceful handling of clock drift and device enrollment flow. Verify backup recovery codes are provided at enrollment. Validate incoming TOTP codes against stored secrets with error messages for invalid entries.",
+  "client_progress_update": "Requirement specification is complete. Scope includes login, TOTP verification, code entry failure handling, and backup recovery code validation. Open questions: Grace period for clock drift and device enrollment flow details; Backup code validity definition.",
+  "release_notes": "Release v1.0 of artifacts_v1 documentation. Planned scope covers authentication flow and TOTP verification. Open caveats: Clock drift grace period and backup code validity not explicitly defined in current spec."
+}

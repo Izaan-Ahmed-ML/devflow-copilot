@@ -1,0 +1,98 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-05_artifacts_v2",
+    "created_at_utc": "2026-11-27T19:52:34.176891+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Users can save filter combinations and sort preferences as named presets for quick reuse."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-05_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Select preset filters to filter the issue list.",
+      "benefit": "Save and reuse filter combinations for quick access.",
+      "acceptance_criteria": [
+        "Preset selector displays available presets.",
+        "User can select a preset from the dropdown.",
+        "Selected preset filters the issue list correctly."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-05_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Selecting a preset filter",
+      "given": "User is logged in and has access to the system.",
+      "when": "User selects a preset from the Preset Selector UI element.",
+      "then": "The issue list is filtered according to the selected preset's criteria."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-05_artifacts_v2",
+    "frontend": [
+      "Implement Preset Selector component with dropdown and save button.",
+      "Add event listeners for preset selection to update filters."
+    ],
+    "backend": [
+      "Create API endpoint to fetch saved presets by user ID.",
+      "Implement filter logic using the selected preset's criteria."
+    ],
+    "data": [
+      "Store saved presets in database with user context."
+    ],
+    "apis": [
+      "POST /api/presets",
+      "GET /api/presets/:user_id"
+    ],
+    "dependencies": [
+      "User authentication service",
+      "Filter logic service"
+    ],
+    "risks": [
+      "Preset name collisions with existing UI elements.",
+      "Performance impact of loading all presets on every filter."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-05_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Valid preset selection returns correct results",
+      "steps": [
+        "User selects a valid preset from the UI.",
+        "Filtering action is executed on the issue list."
+      ],
+      "expected_result": "Issue list is filtered according to the selected preset's criteria."
+    },
+    {
+      "run_id": "eval_eval-05_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invalid or unauthorized input fails validation",
+      "steps": [
+        "User selects a preset with invalid criteria.",
+        "Filtering action is executed on the issue list."
+      ],
+      "expected_result": "No filtering occurs, or error message indicates invalid input."
+    },
+    {
+      "run_id": "eval_eval-05_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Reset functionality without new password fails",
+      "steps": [
+        "User clicks a reset link.",
+        "New password is not set immediately."
+      ],
+      "expected_result": "No password reset occurs, or error indicates missing credentials."
+    }
+  ],
+  "developer_prompt": "Create Preset Selector UI component with dropdown for user selection and save button. Implement backend API to fetch saved presets by user ID and filter the issue list based on selected preset criteria.",
+  "client_progress_update": "Implementing Preset Selector UI and filtering logic is in progress.",
+  "release_notes": "Presets feature will be available for registered users with a custom name, allowing quick reuse of filter combinations."
+}

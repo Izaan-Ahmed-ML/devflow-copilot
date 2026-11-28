@@ -1,0 +1,117 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-01_artifacts_v1",
+    "created_at_utc": "2026-11-27T15:21:43.776359+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Users log in with email and password, reset forgotten passwords, and lock accounts after 5 failed attempts."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-01_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Authenticate and reset password for a registered user.",
+      "benefit": "Ensure secure account access via email/password flow.",
+      "acceptance_criteria": [
+        "User logs in with provided email and password successfully.",
+        "User receives a temporary email link to reset password.",
+        "User resets password using the received link.",
+        "User is logged out after successful password reset."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-01_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "Login Attempt",
+      "given": "User is unauthenticated (no email or password)",
+      "when": "User attempts to log in with invalid credentials.",
+      "then": "User receives a 401 Unauthorized error."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "Password Reset Attempt",
+      "given": "User is unauthenticated (no email or password)",
+      "when": "User attempts to reset password using a time-limited link.",
+      "then": "User receives a 403 Forbidden error."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v1",
+      "criterion_id": "AC-3",
+      "scenario": "Account Lockout Attempt",
+      "given": "User is unauthenticated (no email or password)",
+      "when": "User attempts to lock account after 5 failed login attempts.",
+      "then": "User receives a 401 Unauthorized error."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-01_artifacts_v1",
+    "frontend": [
+      "Email/password authentication UI",
+      "Forgot password reset form"
+    ],
+    "backend": [
+      "Password reset endpoint",
+      "Lockout logic service"
+    ],
+    "data": [
+      "User email and password records",
+      "Failed login attempt counter"
+    ],
+    "apis": [
+      "/api/auth/login",
+      "/api/auth/reset-password",
+      "/api/auth/lockout"
+    ],
+    "dependencies": [
+      "Password reset time-limited link logic",
+      "Account lockout duration configuration"
+    ],
+    "risks": [
+      "Incorrect lockout duration set to 5 attempts",
+      "Incomplete unlock flow specification"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-01_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Successful Login with Valid Credentials",
+      "steps": [
+        "User enters correct email and password.",
+        "System validates inputs and returns success."
+      ],
+      "expected_result": "Authentication successful, user logged in."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invalid Login Attempt (401)",
+      "steps": [
+        "User enters incorrect email or password.",
+        "System rejects login attempt."
+      ],
+      "expected_result": "401 Unauthorized error returned."
+    },
+    {
+      "run_id": "eval_eval-01_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Invalid Password Reset Link (403)",
+      "steps": [
+        "User attempts to reset password using a non-existent link.",
+        "System rejects request."
+      ],
+      "expected_result": "403 Forbidden error returned."
+    }
+  ],
+  "developer_prompt": "Implement email/password login, forgot password flow, and account lockout after 5 failed attempts. Ensure password reset uses a time-limited link to prevent credential reuse. Verify that the exact lockout duration is not specified in requirements but must be configurable or default to 5 attempts as per assumed details.",
+  "client_progress_update": "Requirement specification for email/password login, forgot password reset, and account lockout after 5 failed attempts is complete. Scope includes frontend UIs and backend APIs. Open question: Exact lockout duration and unlock flow are not specified in requirements but must be defined in implementation plan.",
+  "release_notes": "Release v1.0 of artifacts_v1 for eval_eval-01_artifacts_v1. Features implemented: email/password login, forgot password reset, account lockout after 5 attempts. Open caveats: Exact lockout duration and unlock flow remain unspecified in requirements."
+}

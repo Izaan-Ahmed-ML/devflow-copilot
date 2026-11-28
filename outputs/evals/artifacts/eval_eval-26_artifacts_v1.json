@@ -1,0 +1,100 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-26_artifacts_v1",
+    "created_at_utc": "2026-11-27T21:35:13.527796+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Support UTF-8 characters and emojis in project titles and tags."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-26_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Create a new project with UTF-8 supported titles and tags.",
+      "benefit": "Ensure UI elements render correctly across all supported character sets.",
+      "acceptance_criteria": [
+        "Project title contains only ASCII characters (0x30-0x7E)",
+        "Project tag contains only ASCII characters (0x30-0x7E)",
+        "No emojis or non-ASCII characters appear in UI outputs"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-26_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User creates a project with UTF-8 characters",
+      "given": "Authenticated user accessing the application",
+      "when": "User inputs 'Hello World' as title and '🎉 Happy Birthday' as tag",
+      "then": "Project UI displays UTF-8 encoded text without encoding errors"
+    },
+    {
+      "run_id": "eval_eval-26_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User creates a project with emojis in titles",
+      "given": "Authenticated user accessing the application",
+      "when": "User inputs '🚀 Launch' as title and '💎 Jewel' as tag",
+      "then": "Project UI displays UTF-8 encoded text without encoding errors"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-26_artifacts_v1",
+    "frontend": [
+      "Create project form with UTF-8 character support"
+    ],
+    "backend": [
+      "Implement UTF-8 string validation in API endpoints"
+    ],
+    "data": [
+      "Store UTF-8 characters in database and API storage"
+    ],
+    "apis": [
+      "POST /projects: Create project with UTF-8 input"
+    ],
+    "dependencies": [
+      "Assumed details: Database and API encoding are UTF-8 compatible"
+    ],
+    "risks": [
+      "Maximum character length and search indexing behavior for emojis are unspecified",
+      "Potential encoding errors if characters exceed allowed limits"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-26_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "UTF-8 characters in project titles",
+      "steps": [
+        "User inputs 'Hello World' as title",
+        "User inputs '🎉 Happy Birthday' as tag"
+      ],
+      "expected_result": "Project UI displays UTF-8 encoded text without errors"
+    },
+    {
+      "run_id": "eval_eval-26_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Non-ASCII characters in project tags",
+      "steps": [
+        "User inputs '🔥 React' as tag"
+      ],
+      "expected_result": "UI displays encoding error or invalid character"
+    },
+    {
+      "run_id": "eval_eval-26_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Unicode characters in project titles",
+      "steps": [
+        "User inputs '🌍 World' as title"
+      ],
+      "expected_result": "UI displays encoding error or invalid character"
+    }
+  ],
+  "developer_prompt": "Implement UTF-8 string validation and character support for project titles and tags. Ensure frontend UI renders correctly without encoding errors, while backend API endpoints handle input safely. Address the open gap regarding maximum character length and search indexing behavior for emojis to prevent potential index issues.",
+  "client_progress_update": "Requirement specification: Support UTF-8 characters and emojis in project titles and tags. Scope includes creating projects with valid UTF-8 inputs. Open question: Define maximum character length limits and search indexing behavior for emoji support.",
+  "release_notes": "Release v1.0: Added UTF-8 character support to project title and tag UI elements. Implementation plan pending finalization of max length/emoji indexing constraints."
+}

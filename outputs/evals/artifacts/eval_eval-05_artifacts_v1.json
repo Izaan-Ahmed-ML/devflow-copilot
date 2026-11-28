@@ -1,0 +1,107 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-05_artifacts_v1",
+    "created_at_utc": "2026-11-27T19:50:12.666957+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Users can save filter combinations and sort preferences as named presets for quick reuse."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-05_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Save filter and sort combinations as named presets for quick reuse.",
+      "benefit": "Enables rapid configuration of issue filtering and sorting preferences without manual entry.",
+      "acceptance_criteria": [
+        "Users can select a preset from the Preset Selector UI.",
+        "The selected preset filters the issue list based on saved criteria.",
+        "Sorting preferences are applied to the filtered results."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-05_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User selects a custom preset for filtering.",
+      "given": "User is logged in as Registered User and has no active authentication session.",
+      "when": "User clicks the Preset Selector to view saved filters and sort preferences.",
+      "then": "User sees a list of available presets with their associated filter criteria and sorting options."
+    },
+    {
+      "run_id": "eval_eval-05_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User selects a preset to apply filtering.",
+      "given": "User is logged in as Registered User with an active authentication session.",
+      "when": "User clicks the Preset Selector and chooses a saved preset from the list.",
+      "then": "The system applies the selected preset's filter criteria to the current issue list, updating the filtered results."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-05_artifacts_v1",
+    "frontend": [
+      "Preset Selector component with dropdown and save button.",
+      "Preset List component displaying saved filters and sort options."
+    ],
+    "backend": [
+      "API endpoint to retrieve saved presets by user ID.",
+      "API endpoint to apply filter criteria based on preset selection."
+    ],
+    "data": [
+      "Saved filter combinations per user account.",
+      "Current issue list for filtering results."
+    ],
+    "apis": [
+      "/api/users/{user_id}/presets",
+      "/api/issues/{issue_id}/apply_filter"
+    ],
+    "dependencies": [
+      "User authentication state (logged in/unauthenticated)",
+      "Saved preset data storage"
+    ],
+    "risks": [
+      "Maximum number of saved presets is unspecified.",
+      "Presets may conflict with existing filter logic."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-05_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "User selects a preset and filters the issue list.",
+      "steps": [
+        "User logs in as Registered User.",
+        "User clicks Preset Selector to view saved presets."
+      ],
+      "expected_result": "User sees a list of available presets with their associated filter criteria and sorting options."
+    },
+    {
+      "run_id": "eval_eval-05_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "User applies a preset to the issue list.",
+      "steps": [
+        "User logs in as Registered User with an active session.",
+        "User selects a saved preset from the Preset Selector."
+      ],
+      "expected_result": "The system applies the selected preset's filter criteria to the current issue list, updating results."
+    },
+    {
+      "run_id": "eval_eval-05_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "User selects a non-existent preset.",
+      "steps": [
+        "User logs in as Registered User.",
+        "User clicks Preset Selector and tries to select a preset that does not exist."
+      ],
+      "expected_result": "No error occurs; the system ignores invalid selections or displays a generic message if implemented."
+    }
+  ],
+  "developer_prompt": "Generate frontend UI for Preset Selector component with dropdown and save button. Implement backend API to retrieve saved presets by user ID and apply filter criteria based on preset selection. Ensure data storage handles maximum preset count safely without exceeding limits.",
+  "client_progress_update": "Requirement specification is complete. Scope includes saving filter combinations and sort preferences as named presets for quick reuse. Open questions: Define maximum number of saved presets to prevent infinite loops or performance issues.",
+  "release_notes": "Release v1.0 artifacts_v1: Users can now save filter combinations and sort preferences as named presets for quick reuse. Implementation plan includes frontend UI, backend APIs, data storage, and QA testing. Open caveats: Maximum preset count is unspecified; ensure robustness against invalid selections."
+}

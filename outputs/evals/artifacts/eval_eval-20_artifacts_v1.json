@@ -1,0 +1,103 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-20_artifacts_v1",
+    "created_at_utc": "2026-11-27T21:06:01.487850+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Implement a forgot-password reset flow."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-20_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Reset password after login failure or account suspension",
+      "benefit": "Ensures security by preventing unauthorized access to sensitive credentials",
+      "acceptance_criteria": [
+        "User successfully resets password within 30 seconds of login failure",
+        "New password is at least 8 characters long and contains uppercase, lowercase, number, or special character",
+        "Reset link expires after 14 days"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-20_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User logs in and fails to reset password",
+      "given": "User is unauthenticated or logged out",
+      "when": "User attempts to reset password after login failure",
+      "then": "User receives a secure reset link with 30-second expiration"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "New password is created after reset",
+      "given": "User has a valid reset link and new password input",
+      "when": "User submits new password with complexity rules",
+      "then": "Password is stored securely in session state"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-20_artifacts_v1",
+    "frontend": [
+      "Create/reset link UI component",
+      "New password input field with complexity validation"
+    ],
+    "backend": [
+      "API endpoint for reset link generation",
+      "Session state management for new passwords"
+    ],
+    "data": [
+      "User login failure event data",
+      "Password reset request payload"
+    ],
+    "apis": [
+      "POST /api/auth/reset-password",
+      "GET /api/auth/reset-links/{id}"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Token expiration time not enforced",
+      "Single-use enforcement missing",
+      "Password complexity rules absent"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-20_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Successful password reset flow",
+      "steps": [
+        "User logs in with invalid credentials",
+        "User clicks 'Reset Password' link"
+      ],
+      "expected_result": "User receives secure reset link within 30 seconds"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "New password with complexity rules",
+      "steps": [
+        "User submits new password with uppercase, lowercase, number, or special char"
+      ],
+      "expected_result": "Password is stored securely in session state"
+    },
+    {
+      "run_id": "eval_eval-20_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Reset link not sent or expired",
+      "steps": [
+        "User attempts to reset password after login failure"
+      ],
+      "expected_result": "User receives no reset link or link expires after 14 days"
+    }
+  ],
+  "developer_prompt": "Implement a forgot-password reset flow for text-only input mode. Ensure the flow enforces single-use token expiration and requires password complexity rules (uppercase, lowercase, number, special character). Validate that new passwords are stored securely in session state after successful submission.",
+  "client_progress_update": "Requirement specification is complete. Scope includes frontend UI component and backend API endpoint for reset link generation. Open questions: Implement single-use token enforcement logic and define password complexity rules in the backend validation layer.",
+  "release_notes": "Release v1.0 of forgot-password reset flow artifacts. Implemented reset link generation and new password creation. Note: Single-use token enforcement and password complexity rules are not yet implemented; these gaps remain for future releases."
+}

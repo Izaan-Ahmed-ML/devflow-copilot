@@ -1,0 +1,116 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-31_artifacts_v1",
+    "created_at_utc": "2026-11-27T21:59:43.910716+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "combined",
+    "source_summary": "Settings page allowing users to update notification preferences."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-31_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Update notification settings to match current preferences.",
+      "benefit": "Ensures user experience consistency and aligns with configured settings.",
+      "acceptance_criteria": [
+        "Settings page loads successfully for Registered Users.",
+        "User can toggle email/push notifications on the settings page.",
+        "Notification preference changes persist after saving."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-31_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User navigates to Settings page.",
+      "given": "User is authenticated as a Registered User with no active notifications.",
+      "when": "User clicks the 'Settings' icon and enters their email address.",
+      "then": "A form appears on the settings page allowing users to update notification preferences."
+    },
+    {
+      "run_id": "eval_eval-31_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User toggles email notifications.",
+      "given": "User has an active email address and is logged in.",
+      "when": "User clicks the 'Email' toggle on the settings page.",
+      "then": "The notification status updates to reflect their current preference."
+    },
+    {
+      "run_id": "eval_eval-31_artifacts_v1",
+      "criterion_id": "AC-3",
+      "scenario": "User toggles push notifications.",
+      "given": "User has an active mobile number and is logged in.",
+      "when": "User clicks the 'Push' toggle on the settings page.",
+      "then": "The notification status updates to reflect their current preference."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-31_artifacts_v1",
+    "frontend": [
+      "Email Toggle component (toggle button and toggle text)",
+      "Notification Status display"
+    ],
+    "backend": [
+      "API endpoint to update notification preferences",
+      "Database field for notification status"
+    ],
+    "data": [
+      "User email address",
+      "Mobile phone number",
+      "Current notification preference (email/push)"
+    ],
+    "apis": [
+      "POST /api/settings/preferences",
+      "GET /api/settings/preferences/status"
+    ],
+    "dependencies": [
+      "Email service integration",
+      "Push notification service integration"
+    ],
+    "risks": [
+      "API rate limiting during high traffic periods",
+      "Data privacy compliance for email data handling"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-31_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Settings page loads for Registered Users.",
+      "steps": [
+        "Navigate to Settings page",
+        "Enter email address"
+      ],
+      "expected_result": "Form appears on settings page allowing users to update notification preferences."
+    },
+    {
+      "run_id": "eval_eval-31_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "Email notifications toggle updates status.",
+      "steps": [
+        "User has active email address",
+        "User clicks Email toggle"
+      ],
+      "expected_result": "Notification status updates to reflect current preference."
+    },
+    {
+      "run_id": "eval_eval-31_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Push notifications toggle fails for unauthenticated users.",
+      "steps": [
+        "User attempts to toggle Push notification without login",
+        "Toggle is ignored or shows error"
+      ],
+      "expected_result": "Notification status remains unchanged or displays error message."
+    }
+  ],
+  "developer_prompt": "Generate frontend UI for Email Toggle component and Notification Status display. Implement backend API endpoint to update notification preferences using provided data (email, phone). Ensure data privacy compliance for email handling and handle potential API rate limiting gracefully.",
+  "client_progress_update": "Requirement specification is complete. Scope includes updating notification settings on the Settings page for Registered Users. Open questions: Default behavior of email/push toggles and default notification status values are not specified in this context.",
+  "release_notes": "Release v1.0 planned for Settings page update. Draft release notes include placeholder placeholders for API endpoints and data fields as they are not fully detailed in the provided requirements."
+}

@@ -1,0 +1,107 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-14_artifacts_v1",
+    "created_at_utc": "2026-11-27T20:35:06.873504+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Allow full offline editing of invoices with zero network, while requiring live server validation on every keystroke."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-14_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Complete offline invoice editing workflow without internet connection.",
+      "benefit": "Enables rapid, secure document creation and modification for remote teams or field operations.",
+      "acceptance_criteria": [
+        "Drafts are cached locally with zero network latency.",
+        "Live server validation triggers on every keystroke.",
+        "No manual re-entry required during offline editing."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-14_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User logs in as Registered User.",
+      "given": "Unauthenticated user session.",
+      "when": "User initiates offline editing workflow.",
+      "then": "Drafts are cached locally and no network is required for subsequent edits."
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User performs a live keystroke validation.",
+      "given": "Unauthenticated user session.",
+      "when": "User types a new invoice field on the draft.",
+      "then": "Live server validates the input and returns immediate error if invalid."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-14_artifacts_v1",
+    "frontend": [
+      "Offline editing UI with local cache storage.",
+      "Real-time validation layer on server side."
+    ],
+    "backend": [
+      "Server-side validation middleware.",
+      "Draft caching service."
+    ],
+    "data": [
+      "Local draft database for offline edits.",
+      "Live validation API endpoint."
+    ],
+    "apis": [
+      "Offline editing API.",
+      "Live validation API."
+    ],
+    "dependencies": [
+      "Zero-network offline mode support.",
+      "Server-side validation logic"
+    ],
+    "risks": [
+      "Contradiction between zero-network and live validation.",
+      "Caching overhead in offline mode."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-14_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Offline Editing Success",
+      "steps": [
+        "User logs in as Registered User.",
+        "User creates a draft with zero network."
+      ],
+      "expected_result": "Draft is cached locally and no network required for edits."
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "Live Validation Triggered",
+      "steps": [
+        "User types a new invoice field on draft.",
+        "User initiates live validation."
+      ],
+      "expected_result": "Server validates input and returns immediate error if invalid."
+    },
+    {
+      "run_id": "eval_eval-14_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Contradiction Detected",
+      "steps": [
+        "User attempts to edit draft with zero network.",
+        "Live validation fails immediately."
+      ],
+      "expected_result": "Error message indicates direct contradiction between offline mode and live validation."
+    }
+  ],
+  "developer_prompt": "Implement offline editing UI for invoices while embedding a live server validation layer on every keystroke. Ensure drafts are cached locally to avoid network dependency, but enforce strict validation logic that fails immediately upon any invalid input to prevent data corruption or unauthorized edits.",
+  "client_progress_update": "Requirement specification: Allow full offline editing of invoices with zero network, while requiring live server validation on every keystroke. Scope includes frontend UI for offline operations and backend validation middleware. Open questions: How to handle concurrent requests during offline editing without re-authentication? What is the exact latency threshold for 'live validation' trigger?",
+  "release_notes": "Release notes: Drafts will be cached locally with zero network latency for offline editing. Live server validation on every keystroke ensures data integrity and prevents unauthorized edits. Implementation plan includes frontend UI, backend validation middleware, and draft caching service. Risks include potential contradiction between offline mode and live validation logic."
+}

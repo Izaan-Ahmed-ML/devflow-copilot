@@ -1,0 +1,102 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-19_artifacts_v2",
+    "created_at_utc": "2026-11-28T15:29:39.375078+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Create a GET endpoint to list customer invoices."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-19_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Retrieve customer invoices for the current period.",
+      "benefit": "Access invoice data for billing and financial reporting.",
+      "acceptance_criteria": [
+        "Endpoint returns 200 status code.",
+        "Response includes list of invoices with IDs, amounts, and dates.",
+        "Pagination is supported if required by system architecture."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-19_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Customer Invoice List",
+      "given": "User has valid credentials and access to the customer database.",
+      "when": "The system is running with the GET endpoint configured for invoice retrieval.",
+      "then": "The endpoint returns a JSON array of invoice objects containing ID, amount, and date fields."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-19_artifacts_v2",
+    "frontend": [
+      "Create REST API controller for InvoiceList",
+      "Implement GET /invoices endpoint with pagination support",
+      "Add filtering logic for customer IDs and amounts"
+    ],
+    "backend": [
+      "Build database model for Invoice records",
+      "Implement query to fetch invoices from DB",
+      "Handle pagination using cursor-based approach"
+    ],
+    "data": [
+      "Update invoice status in database if needed",
+      "Ensure data integrity during retrieval"
+    ],
+    "apis": [
+      "Create API documentation for InvoiceList endpoint",
+      "Document authentication requirements"
+    ],
+    "dependencies": [
+      "Existing customer database schema",
+      "Pagination library implementation"
+    ],
+    "risks": [
+      "Database connection timeout during peak load",
+      "Filter field mismatch causing data loss"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-19_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Valid Invoice Retrieval",
+      "steps": [
+        "User logs in with valid credentials.",
+        "Request GET /invoices?customer=123&amount=500",
+        "Response should include 3 invoice objects."
+      ],
+      "expected_result": "JSON array of 3 invoice objects"
+    },
+    {
+      "run_id": "eval_eval-19_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Unauthorized Access Attempt",
+      "steps": [
+        "User attempts to query without valid credentials.",
+        "Response should return 401 Unauthorized."
+      ],
+      "expected_result": "HTTP 401 status code"
+    },
+    {
+      "run_id": "eval_eval-19_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Invalid Filter Boundary",
+      "steps": [
+        "User requests invoice with amount < 0.",
+        "Response should return empty array or error."
+      ],
+      "expected_result": "Empty array or validation error"
+    }
+  ],
+  "developer_prompt": "Create a REST API endpoint to retrieve customer invoices. The endpoint must support filtering by customer ID and amount, and include pagination if the system architecture requires it. Ensure all responses are JSON with appropriate status codes.",
+  "client_progress_update": "Draft engineering plan prepared; open requirements and risks flagged for review.",
+  "release_notes": "Draft release notes: scoped items outlined; pending final verification."
+}

@@ -51,6 +51,15 @@ class UserStoryArtifact(BaseModel):
     benefit: str = Field(..., min_length=1)
     acceptance_criteria: List[str] = Field(default_factory=list)
 
+
+    @field_validator("role", mode="before")
+    @classmethod
+    def _clean_role(cls, v: Any) -> str:
+        text = _coerce_str(v)
+        if not text or "<role>" in text.lower() or text.lower() in {"as a", "role", "none", "n/a"}:
+            return "Registered User"
+        return text
+
     @field_validator("acceptance_criteria", mode="before")
     @classmethod
     def _coerce_ac(cls, v: Any) -> List[str]:

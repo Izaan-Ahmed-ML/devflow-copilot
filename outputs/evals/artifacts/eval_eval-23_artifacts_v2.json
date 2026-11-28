@@ -1,0 +1,125 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-23_artifacts_v2",
+    "created_at_utc": "2026-11-27T21:22:46.410412+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Schedule a recurring weekly summary email for active projects."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-23_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Receive weekly summary email for active projects.",
+      "benefit": "Stay informed about project status and resource allocation.",
+      "acceptance_criteria": [
+        "Email sent within 24 hours of project completion.",
+        "Content includes all active projects with their status.",
+        "No duplicate entries in the same week.",
+        "Subject line clearly indicates 'Weekly Summary'."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-23_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "User logs into project portal",
+      "given": "User is logged in with valid credentials.",
+      "when": "Weekly summary email is generated and sent to the registered user's address.",
+      "then": "The user receives a formatted email containing their active projects."
+    },
+    {
+      "run_id": "eval_eval-23_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "User logs into project portal",
+      "given": "User is logged in with valid credentials.",
+      "when": "Weekly summary email for all active projects is generated and sent to the registered user's address.",
+      "then": "The user receives a formatted email containing their active projects."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-23_artifacts_v2",
+    "frontend": [
+      "Create HTML template with embedded JavaScript for email generation.",
+      "Implement API endpoint to fetch project status from backend.",
+      "Integrate SMTP service for sending emails to registered users."
+    ],
+    "backend": [
+      "Create database table 'projects' with columns: id, project_name, active_projects_count, last_updated.",
+      "Create API endpoint GET /api/projects/summary that returns list of active projects.",
+      "Create API endpoint POST /api/projects/update_status that increments active count and updates timestamp."
+    ],
+    "data": [
+      "Ensure 'active_projects' table is updated weekly with new project statuses.",
+      "Implement cron job or scheduled task to run the summary generation script every Monday at 9:00 AM UTC."
+    ],
+    "apis": [
+      "Create API endpoint GET /api/projects/summary that returns list of active projects.",
+      "Create API endpoint POST /api/projects/update_status that increments active count and updates timestamp."
+    ],
+    "dependencies": [
+      "SMTP service availability",
+      "Database connectivity"
+    ],
+    "risks": [
+      "Email delivery failures due to network issues or server overload.",
+      "Data inconsistency if project statuses are not updated weekly."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-23_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Weekly Summary Email Sent Successfully",
+      "steps": [
+        "User logs into project portal.",
+        "Check if email is received within 24 hours of project completion.",
+        "Verify content includes all active projects with their status."
+      ],
+      "expected_result": "User receives a formatted email containing their active projects."
+    },
+    {
+      "run_id": "eval_eval-23_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Weekly Summary Email Sent Without Active Projects",
+      "steps": [
+        "User logs into project portal.",
+        "Check if email is received within 24 hours of project completion.",
+        "Verify content does not include active projects."
+      ],
+      "expected_result": "User receives an empty or incomplete email."
+    },
+    {
+      "run_id": "eval_eval-23_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Weekly Summary Email Sent to Non-Registered User",
+      "steps": [
+        "User logs into project portal.",
+        "Check if email is received within 24 hours of project completion.",
+        "Verify recipient address matches registered user's address."
+      ],
+      "expected_result": "Email is not sent or contains incorrect recipient."
+    },
+    {
+      "run_id": "eval_eval-23_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Weekly Summary Email Sent to User with Duplicate Projects",
+      "steps": [
+        "User logs into project portal.",
+        "Check if email is received within 24 hours of project completion.",
+        "Verify content includes duplicate entries."
+      ],
+      "expected_result": "Email contains duplicate entries in the same week."
+    }
+  ],
+  "developer_prompt": "Generate a weekly summary email for active projects. The email must include all active projects with their status, sent within 24 hours of project completion, to the registered user's address.",
+  "client_progress_update": "Initial draft generated based on observed facts and assumed details. No specific deliverables provided yet.",
+  "release_notes": "Draft release notes for the Weekly Summary Email feature. Includes implementation plan, QA test cases, and developer prompt."
+}

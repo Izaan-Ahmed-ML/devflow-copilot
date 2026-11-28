@@ -1,0 +1,137 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-21_artifacts_v2",
+    "created_at_utc": "2026-11-27T21:14:07.271854+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Allow support agents to issue refunds on paid orders."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-21_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Issue refunds for paid orders",
+      "benefit": "Financial recovery and order restoration",
+      "acceptance_criteria": [
+        "Agent must identify the specific order in the system",
+        "Agent must confirm payment status is active",
+        "Agent must initiate refund process within defined window",
+        "Refund amount must match original transaction value"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-21_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Order Identification and Status Check",
+      "given": "User is logged in with valid credentials",
+      "when": "Agent accesses the payment portal to view order details",
+      "then": "Agent receives a confirmation message stating the order is active and eligible for processing"
+    },
+    {
+      "run_id": "eval_eval-21_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "Refund Initiation",
+      "given": "User confirms payment status is active",
+      "when": "Agent initiates refund request through UI",
+      "then": "Agent receives a confirmation message indicating the refund has been submitted and will be processed within 24 hours"
+    },
+    {
+      "run_id": "eval_eval-21_artifacts_v2",
+      "criterion_id": "AC-3",
+      "scenario": "Refund Processing Confirmation",
+      "given": "User is viewing the order history",
+      "when": "Agent confirms the refund request was submitted successfully",
+      "then": "Agent displays a success message confirming the refund has been initiated and will be processed within 24 hours"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-21_artifacts_v2",
+    "frontend": [
+      "Create payment portal UI with order management section",
+      "Implement status check logic for active orders",
+      "Add confirmation UI for refund submission",
+      "Display success message upon successful processing"
+    ],
+    "backend": [
+      "Create API endpoint to retrieve active payment status",
+      "Create API endpoint to submit refund requests",
+      "Create API endpoint to process refunds within 24 hours",
+      "Implement retry logic for failed submissions"
+    ],
+    "data": [
+      "Update order status to 'refunded' when processing begins",
+      "Log refund transaction in audit trail",
+      "Update payment ledger with reversal of original amount"
+    ],
+    "apis": [
+      "POST /api/orders/{order_id}/refund - Submit refund request",
+      "GET /api/orders/{order_id}/status - Check active order status",
+      "PUT /api/orders/{order_id}/refund - Process refund within 24 hours"
+    ],
+    "dependencies": [
+      "Existing payment gateway API integration",
+      "Database schema for orders and refunds",
+      "Audit logging infrastructure"
+    ],
+    "risks": [
+      "Incomplete refund processing due to timeout",
+      "Data inconsistency between frontend and backend",
+      "Unauthorized access attempts during processing"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-21_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Successful Refund Submission",
+      "steps": [
+        "User logs in with valid credentials",
+        "Agent accesses payment portal to view order details",
+        "Agent confirms payment status is active",
+        "Agent submits refund request through UI"
+      ],
+      "expected_result": "Agent receives confirmation message indicating refund has been submitted and will be processed within 24 hours"
+    },
+    {
+      "run_id": "eval_eval-21_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invalid Order Status Check",
+      "steps": [
+        "User logs in with valid credentials",
+        "Agent attempts to check order status for non-existent order ID"
+      ],
+      "expected_result": "Agent receives error response indicating the order does not exist or is inactive"
+    },
+    {
+      "run_id": "eval_eval-21_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Refund Processing Timeout",
+      "steps": [
+        "User logs in with valid credentials",
+        "Agent submits refund request within 24 hours window"
+      ],
+      "expected_result": "Agent receives error response indicating the refund has not been processed yet"
+    },
+    {
+      "run_id": "eval_eval-21_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Incorrect Refund Amount",
+      "steps": [
+        "User logs in with valid credentials",
+        "Agent submits refund request with incorrect amount"
+      ],
+      "expected_result": "Agent receives error response indicating the refund amount is invalid or mismatched"
+    }
+  ],
+  "developer_prompt": "Design and implement a payment portal system to support agents in issuing refunds for paid orders. Focus on accurate status checking, timely processing, and audit trail maintenance.",
+  "client_progress_update": "Initial implementation of frontend UI and core API endpoints for order management and refund submission is underway.",
+  "release_notes": "Phase 1: Payment Portal Development - Implemented frontend interface for order viewing and refund initiation. Backend API endpoints created for status checking and refund processing."
+}

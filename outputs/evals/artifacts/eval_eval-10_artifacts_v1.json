@@ -1,0 +1,105 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-10_artifacts_v1",
+    "created_at_utc": "2026-11-27T20:13:37.005550+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "image_only",
+    "source_summary": "Allow managers to export dashboard analytics with clean formatting."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-10_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Export selected dashboard analytics data to a clean format.",
+      "benefit": "Facilitates quick reporting and decision-making without manual reformatting.",
+      "acceptance_criteria": [
+        "Data is exported in the requested date range and filters.",
+        "Format is clean and readable for managers.",
+        "Export button is visible and functional."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-10_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User selects date range and filters.",
+      "given": "Unauthenticated user with no login credentials.",
+      "when": "Clicks Export Button on dashboard.",
+      "then": "Dashboard analytics data is exported to the specified format."
+    },
+    {
+      "run_id": "eval_eval-10_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User selects date range and filters.",
+      "given": "Unauthenticated user with no login credentials.",
+      "when": "Clicks Export Button on dashboard (multiple times).",
+      "then": "Dashboard analytics data is exported to the specified format multiple times."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-10_artifacts_v1",
+    "frontend": [
+      "Export Button component with visible state.",
+      "Date range and filter inputs in dashboard view."
+    ],
+    "backend": [
+      "API endpoint for data export.",
+      "Validation logic for date range and filters."
+    ],
+    "data": [
+      "Dashboard analytics dataset from source.",
+      "Clean formatting rules for export."
+    ],
+    "apis": [
+      "Export API endpoint URL.",
+      "Authentication header requirement."
+    ],
+    "dependencies": [
+      "Assumed: Export reflects currently selected date range and filters.",
+      "Assumed: Requested export format(s) and layout structure are ambiguous."
+    ],
+    "risks": [
+      "Ambiguous export format may lead to data loss or misformatting.",
+      "Date range selection must be precise to avoid truncation."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-10_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Export successful with clean format.",
+      "steps": [
+        "User selects date range and filters.",
+        "User clicks Export Button."
+      ],
+      "expected_result": "Dashboard analytics data is exported successfully in the requested format."
+    },
+    {
+      "run_id": "eval_eval-10_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Export fails due to missing date range.",
+      "steps": [
+        "User clicks Export Button without selecting a date range."
+      ],
+      "expected_result": "Export is rejected or shows an error message indicating missing data."
+    },
+    {
+      "run_id": "eval_eval-10_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Export fails due to invalid filter.",
+      "steps": [
+        "User clicks Export Button with an invalid filter value."
+      ],
+      "expected_result": "Export is rejected or shows an error message indicating invalid data."
+    }
+  ],
+  "developer_prompt": "Generate engineering artifacts for run_id 'eval_eval-10_artifacts_v1' from this NormalizedRequirementContext. The goal is to allow managers to export dashboard analytics with clean formatting. Based on observed facts, the Export Button triggers report export. However, absent_or_unclear indicates requested export format(s) and layout structure are ambiguous. Ensure UI elements like Export Button are visible and functional. Implement plan must account for potential data loss or misformatting due to ambiguous formats. QA tests must cover distinct scenarios including successful exports, failures due to missing date range, and failures due to invalid filters.",
+  "client_progress_update": "Requirement specification is in draft state. Open questions include requested export format(s) and layout structure. Implementation plan includes risks regarding ambiguous formatting. No code completion or deployment status provided.",
+  "release_notes": "Release 'eval_eval-10_artifacts_v1' planned for next sprint. Draft release notes will address ambiguous export format(s) and layout structure. Open caveats include potential data loss if export fails due to missing date range or invalid filter."
+}

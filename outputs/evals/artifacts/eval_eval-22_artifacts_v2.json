@@ -1,0 +1,97 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-22_artifacts_v2",
+    "created_at_utc": "2026-11-27T21:18:51.453840+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Workspace owners can invite new members by email."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-22_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Invite new workspace members by email.",
+      "benefit": "Standardize onboarding process and reduce manual intervention.",
+      "acceptance_criteria": [
+        "Member invitation sent via email to registered user address.",
+        "Invitation link is valid and accessible within 24 hours of sending.",
+        "Member receives confirmation email with unique invite code."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-22_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "New member invitation sent successfully",
+      "given": "Registered user address is valid and registered in the system.",
+      "when": "Member request is received via email portal.",
+      "then": "Member receives a confirmation email with an invite code."
+    },
+    {
+      "run_id": "eval_eval-22_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "New member invitation sent successfully",
+      "given": "Registered user address is valid and registered in the system.",
+      "when": "Member request is received via email portal.",
+      "then": "Member receives a confirmation email with an invite code."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-22_artifacts_v2",
+    "frontend": [
+      "Create email template for member invitation.",
+      "Build frontend component to send invitations.",
+      "Implement validation logic for valid addresses."
+    ],
+    "backend": [
+      "Create API endpoint for member requests.",
+      "Handle email delivery and confirmation logic.",
+      "Validate user address against database."
+    ],
+    "data": [
+      "Store invite codes in database for tracking.",
+      "Maintain mapping of registered users to addresses."
+    ],
+    "apis": [
+      "POST /api/invite",
+      "GET /api/users/{id}/invites"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Email delivery failures due to rate limiting or spam filters.",
+      "Invalid user address causing invitation rejection."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-22_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "New member invited successfully",
+      "steps": [
+        "Request sent via email portal.",
+        "Email received with invite code.",
+        "Member receives confirmation email."
+      ],
+      "expected_result": "Member receives a confirmation email with an invite code."
+    },
+    {
+      "run_id": "eval_eval-22_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "New member invitation sent successfully",
+      "steps": [
+        "Request received via email portal.",
+        "Email sent to valid address.",
+        "Member receives confirmation email."
+      ],
+      "expected_result": "Member receives a confirmation email with an invite code."
+    }
+  ],
+  "developer_prompt": "Generate and validate email templates for member invitations, ensuring they follow best practices for secure and accessible access.",
+  "client_progress_update": "Drafting initial implementation plan for email invitation functionality.",
+  "release_notes": "Initial development of email invitation feature. Scope includes frontend template generation and backend API validation."
+}

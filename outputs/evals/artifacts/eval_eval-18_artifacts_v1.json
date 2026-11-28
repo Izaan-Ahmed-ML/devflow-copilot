@@ -1,0 +1,104 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-18_artifacts_v1",
+    "created_at_utc": "2026-11-27T20:56:09.367885+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Add an attachment upload feature to support tickets."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-18_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Upload attachments for support tickets",
+      "benefit": "Enable ticket attachment functionality to improve ticket management and user experience.",
+      "acceptance_criteria": [
+        "User can select an attachment file from the browser or file picker.",
+        "File upload is validated against allowed types and size limits.",
+        "Upload failure handling includes clear error messages for virus/malware scan failures."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-18_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User uploads a valid ticket attachment",
+      "given": "Unauthenticated user accessing the upload interface.",
+      "when": "User selects an attachment file and clicks submit.",
+      "then": "File is validated; if virus/malware detected, upload fails with error message."
+    },
+    {
+      "run_id": "eval_eval-18_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User uploads a large file exceeding size limit",
+      "given": "Unauthenticated user accessing the upload interface.",
+      "when": "User selects a file larger than allowed maximum size.",
+      "then": "Upload fails with error message indicating size exceeded."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-18_artifacts_v1",
+    "frontend": [
+      "File input component for ticket attachments",
+      "Size validation UI element"
+    ],
+    "backend": [
+      "API endpoint for file upload validation",
+      "Database storage for uploaded files"
+    ],
+    "data": [
+      "Uploaded file metadata (filename, size)",
+      "File content hash for virus scan"
+    ],
+    "apis": [
+      "POST /api/upload-attachments",
+      "GET /api/files-list"
+    ],
+    "dependencies": [],
+    "risks": [
+      "Missing virus/malware scan integration",
+      "Incomplete file type validation logic"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-18_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Valid attachment upload succeeds",
+      "steps": [
+        "User selects a valid ticket attachment file.",
+        "User submits the attachment."
+      ],
+      "expected_result": "File uploaded successfully with no errors."
+    },
+    {
+      "run_id": "eval_eval-18_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Large file exceeds size limit",
+      "steps": [
+        "User selects a file larger than the allowed maximum size.",
+        "User submits the attachment."
+      ],
+      "expected_result": "Upload fails with error message indicating size exceeded."
+    },
+    {
+      "run_id": "eval_eval-18_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Invalid file type rejected",
+      "steps": [
+        "User selects a non-supported ticket attachment type.",
+        "User submits the attachment."
+      ],
+      "expected_result": "Upload fails with error message indicating invalid file type."
+    }
+  ],
+  "developer_prompt": "Implement an attachment upload feature for support tickets. The frontend must provide a file input component and size validation UI. Backend must integrate virus/malware scan logic to validate uploaded files before storage. Ensure all validations adhere to the missing allowed file types, max size, and virus handling requirements.",
+  "client_progress_update": "Requirement specification is complete with attachment upload feature defined. Open questions include: Allowed file types, max file size, virus/malware scan integration, and detailed upload failure handling logic.",
+  "release_notes": "Release plan includes implementation of attachment upload feature for support tickets. Open caveats remain regarding missing virus scan integration and incomplete file type validation logic."
+}

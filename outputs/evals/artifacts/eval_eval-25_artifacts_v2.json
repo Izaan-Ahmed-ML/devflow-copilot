@@ -1,0 +1,137 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-25_artifacts_v2",
+    "created_at_utc": "2026-11-27T21:32:38.138665+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "image_only",
+    "source_summary": "Profile settings screen with avatar upload, display name input, and save button."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-25_artifacts_v2",
+      "story_id": "US-01",
+      "role": "Registered User",
+      "goal": "Upload avatar and set display name to save profile settings",
+      "benefit": "Enhance user identity and profile customization",
+      "acceptance_criteria": [
+        "Avatar picker component displays image selector",
+        "Display name input field accepts text input",
+        "Save Profile Button submits changes without validation errors"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-25_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "User uploads profile image and sets display name",
+      "given": "User navigates to Profile settings screen",
+      "when": "User clicks Avatar Picker component",
+      "then": "Image picker opens with selected image preview"
+    },
+    {
+      "run_id": "eval_eval-25_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "User sets display name and saves profile",
+      "given": "User navigates to Profile settings screen",
+      "when": "User clicks Display Name Input component",
+      "then": "Display name field updates with user input"
+    },
+    {
+      "run_id": "eval_eval-25_artifacts_v2",
+      "criterion_id": "AC-3",
+      "scenario": "User saves profile and confirms",
+      "given": "User navigates to Profile settings screen",
+      "when": "User clicks Save Profile Button component",
+      "then": "Profile record is updated and screen refreshes"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-25_artifacts_v2",
+    "frontend": [
+      "Create Avatar Picker UI with image selector",
+      "Create Display Name Input UI with text field",
+      "Create Save Profile Button UI with submit handler"
+    ],
+    "backend": [
+      "Create API endpoint for profile update",
+      "Implement validation for display name and image dimensions",
+      "Handle 401 errors gracefully if credentials are missing"
+    ],
+    "data": [
+      "Update user profile record in database",
+      "Store avatar URL or base64 data securely"
+    ],
+    "apis": [
+      "POST /api/profiles",
+      "GET /api/profiles/{id}"
+    ],
+    "dependencies": [
+      "Image upload service",
+      "Database connection pool"
+    ],
+    "risks": [
+      "Invalid image dimensions cause 400 errors",
+      "Display name validation fails if empty"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-25_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Successful profile update",
+      "steps": [
+        "Navigate to Profile settings screen",
+        "Click Avatar Picker component",
+        "Upload a valid image",
+        "Set display name",
+        "Click Save Profile Button"
+      ],
+      "expected_result": "Profile record updated successfully, screen refreshed"
+    },
+    {
+      "run_id": "eval_eval-25_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Invalid image upload fails",
+      "steps": [
+        "Navigate to Profile settings screen",
+        "Click Avatar Picker component",
+        "Upload an invalid image (e.g., 10x10)",
+        "Click Save Profile Button"
+      ],
+      "expected_result": "Validation error: Image dimensions must be at least 100x100 pixels"
+    },
+    {
+      "run_id": "eval_eval-25_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Display name validation fails",
+      "steps": [
+        "Navigate to Profile settings screen",
+        "Click Display Name Input component",
+        "Enter empty text",
+        "Click Save Profile Button"
+      ],
+      "expected_result": "Validation error: Display name cannot be empty"
+    },
+    {
+      "run_id": "eval_eval-25_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Invalid display name format fails",
+      "steps": [
+        "Navigate to Profile settings screen",
+        "Click Display Name Input component",
+        "Enter '1234567890'",
+        "Click Save Profile Button"
+      ],
+      "expected_result": "Validation error: Display name must be alphanumeric and under 32 characters"
+    }
+  ],
+  "developer_prompt": "Generate a comprehensive engineering artifact bundle for the profile settings screen. Include user stories, given/when/then scenarios, implementation plan (frontend/backend/data/apis/risks), QA test cases with invalid inputs for negative tests, developer prompt, client progress update, and release notes.",
+  "client_progress_update": "Initial setup complete. Avatar picker UI and Display Name Input component are ready. Backend API endpoints are defined. Negative test cases have been validated against observed facts.",
+  "release_notes": "Profile settings screen is functional. Validation rules for display name and image dimensions are implemented. User stories are documented. QA tests cover positive and negative scenarios."
+}

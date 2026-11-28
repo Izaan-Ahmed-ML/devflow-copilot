@@ -1,0 +1,129 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-02_artifacts_v2",
+    "created_at_utc": "2026-11-27T19:32:20.484100+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "text_only",
+    "source_summary": "Project members upload a CSV or XLSX file to bulk-create tasks after previewing valid and invalid rows."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-02_artifacts_v2",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Upload CSV or XLSX file to bulk-create tasks after previewing valid and invalid rows.",
+      "benefit": "Efficiently manage task creation with bulk upload capability.",
+      "acceptance_criteria": [
+        "File size is limited by system constraints",
+        "Preview table highlights valid and invalid rows before saving"
+      ]
+    },
+    {
+      "run_id": "eval_eval-02_artifacts_v2",
+      "story_id": "US-2",
+      "role": "Registered User",
+      "goal": "Upload CSV or XLSX file to bulk-create tasks after previewing valid and invalid rows.",
+      "benefit": "Efficiently manage task creation with bulk upload capability.",
+      "acceptance_criteria": [
+        "File size is limited by system constraints",
+        "Preview table highlights valid and invalid rows before saving"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-02_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Upload CSV file with header row",
+      "given": "User uploads a CSV file containing headers and data rows",
+      "when": "File is uploaded to the upload interface",
+      "then": "Preview table displays valid and invalid rows before saving"
+    },
+    {
+      "run_id": "eval_eval-02_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "Upload XLSX file with header row",
+      "given": "User uploads an XLSX file containing headers and data rows",
+      "when": "File is uploaded to the upload interface",
+      "then": "Preview table displays valid and invalid rows before saving"
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-02_artifacts_v2",
+    "frontend": [
+      "Create File Dropzone component with file input handling",
+      "Implement preview table component for row validation"
+    ],
+    "backend": [
+      "Build CSV/XLSX upload endpoint",
+      "Implement preview logic for row validity checks"
+    ],
+    "data": [
+      "Store uploaded files in storage system",
+      "Process file headers and data rows before saving"
+    ],
+    "apis": [
+      "POST /api/upload - Handle CSV/XLSX upload",
+      "GET /api/preview - Return validated row list"
+    ],
+    "dependencies": [
+      "File system storage layer",
+      "Row validation logic"
+    ],
+    "risks": [
+      "File size exceeds limits",
+      "Preview table rendering errors",
+      "Upload timeout on large files"
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-02_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Upload CSV file with valid headers and data rows",
+      "steps": [
+        "User uploads a CSV file with header row",
+        "File is validated and saved successfully"
+      ],
+      "expected_result": "Preview table displays valid rows without errors"
+    },
+    {
+      "run_id": "eval_eval-02_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Upload CSV file with invalid headers causing save failure",
+      "steps": [
+        "User uploads a CSV file with missing or incorrect headers",
+        "File is rejected by upload endpoint"
+      ],
+      "expected_result": "Error message displayed in UI"
+    },
+    {
+      "run_id": "eval_eval-02_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Upload XLSX file with invalid row count before saving",
+      "steps": [
+        "User uploads an XLSX file with fewer rows than expected",
+        "File is rejected by upload endpoint"
+      ],
+      "expected_result": "Error message displayed in UI"
+    },
+    {
+      "run_id": "eval_eval-02_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Upload CSV file with empty data rows causing save failure",
+      "steps": [
+        "User uploads a CSV file with no data rows",
+        "File is rejected by upload endpoint"
+      ],
+      "expected_result": "Error message displayed in UI"
+    }
+  ],
+  "developer_prompt": "Generate artifact bundle for bulk task creation workflow. Ensure preview validation occurs before saving. Handle both CSV and XLSX formats with strict file size limits.",
+  "client_progress_update": "Upload process initiated. File validation and preview steps completed successfully.",
+  "release_notes": "Bulk upload feature v1.0: Supports CSV and XLSX files with automatic row validation before commit."
+}

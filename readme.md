@@ -50,3 +50,17 @@ Added local-first multimodal requirement normalization supporting **`text_only`*
   - Single-string `absent_or_unclear` outputs from `qwen3.5:0.8b` were normalized into single-item lists via Pydantic `@field_validator`.
   - One combined run (`comb_05_error`) hit a transient Ollama `HTTP 500` error during back-to-back local runs, and inference latency generally ranged between ~18s and ~37s (with one outlier at ~94s).
   - Synthetic solid-color PNG fixtures lack visible UI widgets/text, and `input_mode` can occasionally be mislabeled inside model JSON unless set deterministically in code.
+
+  ## Day 3: Engineering Artifact Generator
+
+Transforms a `NormalizedRequirementContext` into structured PM, Developer, and QA artifacts (`run_metadata`, `user_stories`, `given_when_then`, `implementation_plan`, `qa_test_cases`, `developer_prompt`, `client_progress_update`, and `release_notes`) using `qwen3.5:0.8b` via Ollama, Pydantic validation/coercion, and dual `.json` + `.md` exports tagged by `run_id`.
+
+### Key Files
+- `schemas/artifacts.py`: Pydantic models, `run_id` lineage fields, and type coercion validators (`_coerce_list_of_str`, `_coerce_str`).
+- `prompts/artifacts_v1.py`: Versioned system/user prompts (`artifacts_v1`) enforcing grounding, concise output, and non-empty risks/dependencies.
+- `services/artifact_generator.py`: Ollama client call, JSON parsing/validation, error handling, and `.json`/`.md` artifact exporters.
+- `tests/run_day3_check.py`: Automated verification script for happy-path generation, lineage checks, exports, and input guards.
+
+### Run Verification
+```powershell
+python tests/run_day3_check.py

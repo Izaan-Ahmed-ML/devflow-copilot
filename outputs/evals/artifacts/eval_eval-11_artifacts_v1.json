@@ -1,0 +1,107 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-11_artifacts_v1",
+    "created_at_utc": "2026-11-27T20:18:23.137618+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v1",
+    "source_input_mode": "text_only",
+    "source_summary": "Provide instant search across all workspace documents."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-11_artifacts_v1",
+      "story_id": "US-1",
+      "role": "Registered User",
+      "goal": "Retrieve recent search results for the provided query within a specified timeframe.",
+      "benefit": "Ensure users can quickly access relevant workspace documents without manual navigation.",
+      "acceptance_criteria": [
+        "Results return 50+ items matching the query within 2 seconds.",
+        "Search results respect document access permissions (e.g., no sensitive data exposed).",
+        "Relevance ranking is consistent with the provided search parameters."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-11_artifacts_v1",
+      "criterion_id": "AC-1",
+      "scenario": "User searches for 'recent documents'",
+      "given": "Unauthenticated user attempting to access workspace.",
+      "when": "User performs a search query and receives the first 50 results within 2 seconds.",
+      "then": "The response contains exactly 50 items matching the query, sorted by relevance."
+    },
+    {
+      "run_id": "eval_eval-11_artifacts_v1",
+      "criterion_id": "AC-2",
+      "scenario": "User searches for 'sensitive data'",
+      "given": "Unauthenticated user attempting to access workspace.",
+      "when": "Search results are filtered to exclude any documents containing PII or sensitive information, and the count is 0.",
+      "then": "The response returns exactly 0 items, with a clear message indicating no matching data found."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-11_artifacts_v1",
+    "frontend": [
+      "Create search component with real-time result display.",
+      "Implement permission-based filtering UI."
+    ],
+    "backend": [
+      "Build API endpoint for instant document retrieval.",
+      "Implement relevance ranking logic."
+    ],
+    "data": [
+      "Store workspace documents in a searchable format.",
+      "Maintain access control metadata."
+    ],
+    "apis": [
+      "POST /workspace/search",
+      "GET /workspace/search/{query}"
+    ],
+    "dependencies": [
+      "Assumed document storage schema",
+      "Assumed permission model"
+    ],
+    "risks": [
+      "Response time may exceed budget if indexing is slow.",
+      "Permission errors could lead to data leakage."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-11_artifacts_v1",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Instant Search Performance",
+      "steps": [
+        "User submits search query 'recent documents'",
+        "System returns 50+ results within 2 seconds."
+      ],
+      "expected_result": "Response contains exactly 50 items matching the query, sorted by relevance."
+    },
+    {
+      "run_id": "eval_eval-11_artifacts_v1",
+      "case_id": "QA-2",
+      "category": "negative",
+      "title": "Sensitive Data Exclusion",
+      "steps": [
+        "User submits search query 'sensitive data'",
+        "System returns exactly 0 items, excluding PII."
+      ],
+      "expected_result": "Response contains exactly 0 items, with a clear message indicating no matching data found."
+    },
+    {
+      "run_id": "eval_eval-11_artifacts_v1",
+      "case_id": "QA-3",
+      "category": "positive",
+      "title": "Relevance Ranking Consistency",
+      "steps": [
+        "User submits search query 'recent documents'",
+        "System returns results sorted by relevance score."
+      ],
+      "expected_result": "The response contains exactly 50 items matching the query, sorted by relevance."
+    }
+  ],
+  "developer_prompt": "Implement a text-only search engine for workspace documents. The system must provide instant retrieval of up to 50 results within 2 seconds based on user queries. Results must respect document access permissions and be ranked by relevance. Ensure the backend API supports both POST and GET endpoints with proper filtering logic.",
+  "client_progress_update": "Requirement specification is defined for instant workspace document search with a 2-second response budget. The scope includes frontend UI for result display, backend API for indexing/searching, and data layer for permission validation. Open questions include exact relevance ranking algorithm details and specific searchable field definitions.",
+  "release_notes": "Release artifacts_v1 for eval_eval-11_artifacts_v1. Features: Instant search across workspace documents with 2-second response budget. Security: Results respect document access permissions. Known issues: Response time may vary based on indexing speed."
+}

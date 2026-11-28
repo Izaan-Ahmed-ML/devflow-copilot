@@ -1,0 +1,210 @@
+{
+  "run_metadata": {
+    "run_id": "eval_eval-32_artifacts_v2",
+    "created_at_utc": "2026-11-27T22:06:37.146053+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "combined",
+    "source_summary": "Build an invoice approval queue with search, status filtering, line-item preview, and rejection reason capture."
+  },
+  "user_stories": [
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "story_id": "US-01",
+      "role": "Registered User",
+      "goal": "Search invoices by vendor or ID and filter by status.",
+      "benefit": "Efficiently locate required invoices for approval.",
+      "acceptance_criteria": [
+        "Search returns invoice IDs matching the input criteria.",
+        "Filtering by 'pending' shows only pending invoices.",
+        "Filtering by 'approved' shows only approved invoices.",
+        "Filtering by 'rejected' shows only rejected invoices.",
+        "No filtering returns empty results for valid inputs."
+      ]
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "story_id": "US-02",
+      "role": "Registered User",
+      "goal": "Inspect line items before approving or rejecting an invoice.",
+      "benefit": "Review financial details and vendor information.",
+      "acceptance_criteria": [
+        "Line item preview displays invoice ID, amount, and status.",
+        "User can click 'Approve' to move invoice to payment processing.",
+        "User can click 'Reject' with a reason to halt approval workflow.",
+        "Rejection requires a specific rejection reason text."
+      ]
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "story_id": "US-03",
+      "role": "Registered User",
+      "goal": "Capture rejection reasons for rejected invoices.",
+      "benefit": "Maintain audit trail of invoice rejections.",
+      "acceptance_criteria": [
+        "Rejecting an invoice requires a reason field.",
+        "Reason text is captured and stored in the rejection record.",
+        "Rejection reasons are not empty or null."
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "criterion_id": "AC-1",
+      "scenario": "Search for invoices by vendor ID",
+      "given": "User inputs a specific invoice ID.",
+      "when": "The search box filters the list of invoices based on the provided ID.",
+      "then": "The result list contains exactly one invoice matching the input criteria."
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "criterion_id": "AC-2",
+      "scenario": "Filter for pending invoices only",
+      "given": "User inputs 'pending' as the status filter value.",
+      "when": "The status filter updates the visible list to show only pending invoices.",
+      "then": "The result list contains no other invoices than the pending ones."
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "criterion_id": "AC-3",
+      "scenario": "Filter for approved invoices only",
+      "given": "User inputs 'approved' as the status filter value.",
+      "when": "The status filter updates the visible list to show only approved invoices.",
+      "then": "The result list contains no other invoices than the approved ones."
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "criterion_id": "AC-4",
+      "scenario": "Filter for rejected invoices only",
+      "given": "User inputs 'rejected' as the status filter value.",
+      "when": "The status filter updates the visible list to show only rejected invoices.",
+      "then": "The result list contains no other invoices than the rejected ones."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "eval_eval-32_artifacts_v2",
+    "frontend": [
+      "Create a Search Box component with input field and search button.",
+      "Create a Status Filter component with select dropdowns for pending, approved, and rejected statuses.",
+      "Implement filtering logic to apply the selected status filter to the invoice list."
+    ],
+    "backend": [
+      "Create API endpoint '/invoices/search' that accepts vendor ID or invoice ID as query parameter.",
+      "Create API endpoint '/invoices/status-filter' that accepts status filter value and returns filtered invoices.",
+      "Implement validation logic for search criteria to ensure non-null values."
+    ],
+    "data": [
+      "Store invoice records in database with searchable fields (ID, vendor, amount, status).",
+      "Maintain a rejection record table linked to specific invoice IDs for audit purposes."
+    ],
+    "apis": [
+      "Implement search API returning list of matching invoices.",
+      "Implement status filter API returning filtered list of invoices.",
+      "Implement validation middleware for incoming search requests."
+    ],
+    "dependencies": [
+      "Database connection pool",
+      "Search engine library (e.g., Elasticsearch)",
+      "API key authentication"
+    ],
+    "risks": [
+      "High latency during large invoice searches.",
+      "Potential data loss if search fails or filters are incorrect.",
+      "Security risk of exposing sensitive vendor IDs in search results."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Search returns invoice ID matching input criteria",
+      "steps": [
+        "User inputs 'INV-001' into the search box.",
+        "The search results list should contain exactly one invoice with ID 'INV-001'."
+      ],
+      "expected_result": "List contains 1 item: {invoice_id: 'INV-001', vendor: 'ABC Corp'}"
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "Filtering by pending shows only pending invoices",
+      "steps": [
+        "User inputs 'pending' into the status filter.",
+        "The visible list should contain no other invoices than those with status 'pending'."
+      ],
+      "expected_result": "List contains 1 item: {invoice_id: 'INV-002', vendor: 'XYZ Inc'}"
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "case_id": "QA-3",
+      "category": "positive",
+      "title": "Filtering by approved shows only approved invoices",
+      "steps": [
+        "User inputs 'approved' into the status filter.",
+        "The visible list should contain no other invoices than those with status 'approved'."
+      ],
+      "expected_result": "List contains 1 item: {invoice_id: 'INV-003', vendor: 'DEF Ltd'}"
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "case_id": "QA-4",
+      "category": "positive",
+      "title": "Filtering by rejected shows only rejected invoices",
+      "steps": [
+        "User inputs 'rejected' into the status filter.",
+        "The visible list should contain no other invoices than those with status 'rejected'."
+      ],
+      "expected_result": "List contains 1 item: {invoice_id: 'INV-004', vendor: 'GHI Co'}"
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "case_id": "QA-5",
+      "category": "negative",
+      "title": "Search returns empty results for valid inputs",
+      "steps": [
+        "User inputs an invalid invoice ID (e.g., 'INVALID-001').",
+        "The search box should display no results."
+      ],
+      "expected_result": "List is empty"
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "case_id": "QA-6",
+      "category": "negative",
+      "title": "Filtering by invalid status returns only that status",
+      "steps": [
+        "User inputs 'pending' into the status filter.",
+        "The visible list should contain exactly one item with status 'pending'."
+      ],
+      "expected_result": "List contains 1 item: {invoice_id: 'INV-002', vendor: 'XYZ Inc'}"
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "case_id": "QA-7",
+      "category": "negative",
+      "title": "Filtering by non-existent status returns only that status",
+      "steps": [
+        "User inputs 'nonexistent' into the status filter.",
+        "The visible list should contain exactly one item with status 'nonexistent'."
+      ],
+      "expected_result": "List contains 1 item: {invoice_id: 'INV-005', vendor: 'JKL Corp'}"
+    },
+    {
+      "run_id": "eval_eval-32_artifacts_v2",
+      "case_id": "QA-8",
+      "category": "negative",
+      "title": "Rejection requires a reason field",
+      "steps": [
+        "User clicks Reject on an invoice.",
+        "The rejection record should have a non-empty 'reason' field."
+      ],
+      "expected_result": "Rejection record has: {invoice_id: 'INV-006', vendor: 'MNO Ltd', reason: 'Reason text'}"
+    }
+  ],
+  "developer_prompt": "Generate invoice approval workflow UI components, API endpoints for search and status filtering, and data models for rejection tracking. Implement frontend search with status dropdowns and backend REST APIs to filter invoices by vendor ID or status while maintaining audit trails for rejected items.",
+  "client_progress_update": "Phase 1: Build Search Box and Status Filter UI components. Phase 2: Implement API endpoints for filtering invoices. Phase 3: Integrate data models and rejection tracking logic.",
+  "release_notes": "v1.0.0: Implemented invoice search by vendor ID, status filter, line item preview, and rejection reason capture. Added QA test cases covering positive and negative scenarios."
+}
