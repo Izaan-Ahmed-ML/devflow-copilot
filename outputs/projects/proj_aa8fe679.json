@@ -1,0 +1,12 @@
+{
+  "project_id": "proj_aa8fe679",
+  "name": "New Feature Spec",
+  "created_at_utc": "2026-11-28T16:51:38.972734+00:00",
+  "updated_at_utc": "2026-11-28T16:51:38.972734+00:00",
+  "raw_text": "Build an asynchronous webhook receiver endpoint (POST /webhooks/invoices) that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts). Expose an internal status endpoint (GET /webhooks/invoices/{event_id}) and log audit entries for every delivery attempt. Unclear details: exact retry backoff cap, dead-letter alert channel, and retention period for raw payloads.",
+  "image_path": null,
+  "multimodal_context": null,
+  "spec": null,
+  "runs": [],
+  "active_run_id": null
+}

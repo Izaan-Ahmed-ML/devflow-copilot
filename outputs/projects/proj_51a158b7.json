@@ -1,0 +1,58 @@
+{
+  "project_id": "proj_51a158b7",
+  "name": "webhook",
+  "created_at_utc": "2026-11-28T18:05:26.630351+00:00",
+  "updated_at_utc": "2026-11-28T18:06:20.680048+00:00",
+  "raw_text": "Build an asynchronous webhook receiver endpoint (POST /webhooks/invoices) that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts). Expose an internal status endpoint (GET /webhooks/invoices/{event_id}) and log audit entries for every delivery attempt. Unclear details: exact retry backoff cap, dead-letter alert channel, and retention period for raw payloads.",
+  "image_path": "D:\\devflow-copilot\\outputs\\uploads\\tmpatww3b1x.jpg",
+  "multimodal_context": null,
+  "spec": {
+    "project_summary": "A project specification for an asynchronous webhook receiver endpoint that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts). It also includes an internal status endpoint and log audit entries for every delivery attempt. Unclear details include exact retry backoff cap, dead-letter alert channel, and retention period for raw payloads.",
+    "features": [
+      {
+        "name": "async webhook receiver endpoint",
+        "description": "A POST /webhooks/invoices endpoint that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts).",
+        "priority": "medium"
+      },
+      {
+        "name": "internal status endpoint",
+        "description": "A GET /webhooks/invoices/{event_id} endpoint that exposes internal status information about delivery attempts.",
+        "priority": "medium"
+      },
+      {
+        "name": "audit logging",
+        "description": "Log audit entries for every delivery attempt.",
+        "priority": "medium"
+      }
+    ],
+    "user_stories": [
+      {
+        "role": "developer",
+        "goal": "Validate HMAC-SHA256 signatures in webhook requests",
+        "benefit": "Ensure data integrity and prevent unauthorized data transmission."
+      },
+      {
+        "role": "developer",
+        "goal": "Persist raw payload events to PostgreSQL",
+        "benefit": "Enable scalable and reliable storage of event data for ERP integration."
+      },
+      {
+        "role": "developer",
+        "goal": "Enqueue failed downstream ERP syncs for exponential backoff retry",
+        "benefit": "Improve system reliability by reducing the number of failed ERP syncs."
+      }
+    ],
+    "assumptions": [
+      "Exact retry backoff cap is unspecified.",
+      "Dead-letter alert channel is unspecified.",
+      "Retention period for raw payloads is unspecified."
+    ],
+    "open_questions": [
+      "What is the exact retry backoff cap?",
+      "What dead-letter alert channel is used?",
+      "What is the retention period for raw payloads?"
+    ]
+  },
+  "runs": [],
+  "active_run_id": null
+}

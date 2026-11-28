@@ -88,9 +88,14 @@ def analyze_multimodal(
         )
         with urllib.request.urlopen(req, timeout=timeout_seconds) as resp:
             body = json.loads(resp.read().decode("utf-8"))
-
+            
         raw_text = (body.get("message") or {}).get("content", "")
         parsed_json = json.loads(raw_text)
+
+        if isinstance(parsed_json, dict) and isinstance(parsed_json.get("ui_elements"), list):
+            for elem in parsed_json["ui_elements"]:
+                if isinstance(elem, dict) and not str(elem.get("evidence_note") or "").strip():
+                    elem["evidence_note"] = "Extracted during multimodal requirement analysis."
         context = NormalizedRequirementContext.model_validate(parsed_json)
 
         return MultimodalAnalysisResult(

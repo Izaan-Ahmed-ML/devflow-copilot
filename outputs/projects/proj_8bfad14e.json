@@ -1,0 +1,51 @@
+{
+  "project_id": "proj_8bfad14e",
+  "name": "webhook",
+  "created_at_utc": "2026-11-28T18:21:27.530465+00:00",
+  "updated_at_utc": "2026-11-28T18:22:15.018413+00:00",
+  "raw_text": "Build an asynchronous webhook receiver endpoint (POST /webhooks/invoices) that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts). Expose an internal status endpoint (GET /webhooks/invoices/{event_id}) and log audit entries for every delivery attempt. Unclear details: exact retry backoff cap, dead-letter alert channel, and retention period for raw payloads.",
+  "image_path": "D:\\devflow-copilot\\outputs\\uploads\\tmp_bqd_6vv.jpg",
+  "multimodal_context": {
+    "input_mode": "combined",
+    "summary": "Client requires a webhook receiver endpoint (POST /webhooks/invoices) with HMAC validation, PostgreSQL persistence, and exponential backoff retry logic for failed downstream ERP syncs.",
+    "observed_facts": [
+      "Webhook endpoint: POST /webhooks/invoices",
+      "Status endpoint: GET /webhooks/invoices/{event_id}",
+      "Audit log toggle present on the dashboard",
+      "Retry history timeline visible at bottom of screen"
+    ],
+    "assumed_details": [
+      "Exact retry backoff cap (e.g., 5x) is not explicitly shown in UI but implied by 'exponential backoff'",
+      "Dead-letter alert channel is not visible in screenshot, assumed based on requirement",
+      "Retention period for raw payloads is not visible, assumed based on requirement"
+    ],
+    "absent_or_unclear": [
+      "Exact retry backoff cap (e.g., 5x)",
+      "Dead-letter alert channel",
+      "Retention period for raw payloads"
+    ],
+    "ui_elements": [
+      {
+        "component_name": "Audit Log toggle",
+        "visible_state": "Visible and active (grayed out)",
+        "interactions": [
+          "User toggles audit log to enable/disable logging"
+        ],
+        "source": "image | text",
+        "evidence_note": "Toggle switch is explicitly labeled 'Audit Log toggle' on the dashboard."
+      },
+      {
+        "component_name": "Retry History Timeline",
+        "visible_state": "Visible at bottom of screen",
+        "interactions": [
+          "User can scroll through retry history"
+        ],
+        "source": "image | text",
+        "evidence_note": "Text label 'Retry History Timeline' is visible below the dashboard."
+      }
+    ]
+  },
+  "spec": null,
+  "runs": [],
+  "active_run_id": null
+}

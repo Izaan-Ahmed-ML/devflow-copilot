@@ -1,0 +1,140 @@
+{
+  "project_id": "proj_aa7d249f",
+  "name": "Invoice Status Webhook",
+  "created_at_utc": "2026-11-28T16:20:33.792648+00:00",
+  "updated_at_utc": "2026-11-28T16:49:05.503723+00:00",
+  "raw_text": "Build an asynchronous webhook receiver endpoint (POST /webhooks/invoices) that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts). Expose an internal status endpoint (GET /webhooks/invoices/{event_id}) and log audit entries for every delivery attempt. Unclear details: exact retry backoff cap, dead-letter alert channel, and retention period for raw payloads.",
+  "image_path": "D:\\devflow-copilot\\outputs\\uploads\\tmpgu2kntw7.jpg",
+  "multimodal_context": null,
+  "spec": null,
+  "runs": [
+    {
+      "run_id": "run_3973035de1",
+      "created_at_utc": "2026-11-28T16:20:33.807163+00:00",
+      "duration_seconds": 148.08,
+      "review_status": "in_review",
+      "reviewed_by_human": false,
+      "reviewer_notes": "",
+      "bundle": {
+        "run_metadata": {
+          "run_id": "run_3973035de1",
+          "created_at_utc": "2026-11-28T16:20:33.807163+00:00",
+          "model_name": "qwen3.5:0.8b",
+          "prompt_version": "artifacts_v2",
+          "source_input_mode": "combined",
+          "source_summary": "Build an asynchronous webhook receiver endpoint (POST /webhooks/invoices) that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts). Expose an internal status endpoint (GET /webhooks/invoices/{event_id}) and log audit entries for every delivery attempt. Unclear details: exact retry backoff cap, dead-letter alert channel, and retention period for raw payloads."
+        },
+        "user_stories": [
+          {
+            "run_id": "run_3973035de1",
+            "story_id": "US-001",
+            "role": "Webhook Receiver Engineer",
+            "goal": "Implement HMAC-SHA256 validation and event persistence for invoice webhook endpoints.",
+            "benefit": "Secure data ingestion with integrity verification and audit trail.",
+            "acceptance_criteria": [
+              "Endpoint POST /webhooks/invoices accepts raw payload events.",
+              "Response includes HMAC-SHA256 signature verification result.",
+              "Raw payload is persisted to PostgreSQL database.",
+              "Failed downstream ERP syncs are queued with exponential backoff (max 5 attempts).",
+              "Status endpoint GET /webhooks/invoices/{event_id} returns internal status."
+            ]
+          }
+        ],
+        "given_when_then": [
+          {
+            "run_id": "run_3973035de1",
+            "criterion_id": "AC-1",
+            "scenario": "User initiates invoice webhook request.",
+            "given": "User sends POST /webhooks/invoices with raw payload data and HMAC-SHA256 key.",
+            "when": "Webhook receiver validates signature, persists event to DB, queues failed ERP syncs.",
+            "then": "Response contains verification result; database has event record; failed ERP syncs are queued."
+          }
+        ],
+        "implementation_plan": {
+          "run_id": "run_3973035de1",
+          "frontend": [
+            "Build POST /webhooks/invoices endpoint with HMAC-SHA256 validation logic.",
+            "Implement PostgreSQL persistence layer for raw payload events.",
+            "Create status endpoint GET /webhooks/invoices/{event_id} for internal tracking."
+          ],
+          "backend": [
+            "Design async queue for failed ERP syncs with max 5 attempts and exponential backoff.",
+            "Implement dead-letter alert channel for rejected webhook deliveries.",
+            "Ensure audit logging captures every delivery attempt."
+          ],
+          "data": [
+            "Configure PostgreSQL schema to store raw payload events as persistent data.",
+            "Set up retention policies for raw payload storage (unclear details: exact period)."
+          ],
+          "apis": [
+            "Create API documentation for webhook endpoints and status endpoint."
+          ],
+          "dependencies": [
+            "PostgreSQL database availability and schema design",
+            "Exponential backoff algorithm implementation"
+          ],
+          "risks": [
+            "Incomplete retry backoff cap specification in requirements.",
+            "Dead-letter alert channel not defined in context."
+          ]
+        },
+        "qa_test_cases": [
+          {
+            "run_id": "run_3973035de1",
+            "case_id": "QA-1",
+            "category": "positive",
+            "title": "Valid Invoice Webhook Request with Signature Verification",
+            "steps": [
+              "User sends POST /webhooks/invoices with valid payload and HMAC-SHA256 key.",
+              "System validates signature, persists event to PostgreSQL.",
+              "Status endpoint returns success response."
+            ],
+            "expected_result": "Response includes verification result; database has event record; status endpoint returns 200 OK"
+          },
+          {
+            "run_id": "run_3973035de1",
+            "case_id": "QA-2",
+            "category": "negative",
+            "title": "Invalid Signature Handling (Unauthorized)",
+            "steps": [
+              "User sends POST /webhooks/invoices with invalid HMAC-SHA256 key.",
+              "System rejects request due to signature mismatch.",
+              "No event persisted or queued."
+            ],
+            "expected_result": "Response indicates validation failure; no database record created"
+          },
+          {
+            "run_id": "run_3973035de1",
+            "case_id": "QA-3",
+            "category": "negative",
+            "title": "Missing Payload Data",
+            "steps": [
+              "User sends POST /webhooks/invoices with empty or null payload.",
+              "System validates signature but ignores missing data.",
+              "No event persisted to database."
+            ],
+            "expected_result": "Response indicates validation failure; no database record created"
+          },
+          {
+            "run_id": "run_3973035de1",
+            "case_id": "QA-4",
+            "category": "negative",
+            "title": "Invalid Retry Backoff Cap (Conflicting Fact)",
+            "steps": [
+              "User sends POST /webhooks/invoices with invalid retry backoff limit.",
+              "System rejects request due to cap violation.",
+              "No event persisted or queued."
+            ],
+            "expected_result": "Response indicates validation failure; no database record created"
+          }
+        ],
+        "developer_prompt": "Generate engineering artifacts for the asynchronous webhook receiver endpoint. Focus on HMAC-SHA256 signature validation, PostgreSQL persistence, and exponential backoff retry logic for failed ERP syncs.",
+        "client_progress_update": "Initial implementation plan drafted. Backend queue design and dead-letter channel defined. Frontend API endpoints created with HMAC validation logic.",
+        "release_notes": "Phase 1: Webhook receiver endpoint built with HMAC-SHA256 validation and PostgreSQL persistence. Status endpoint exposed for internal tracking. Failed ERP syncs queued with exponential backoff (max 5 attempts). Dead-letter alert channel defined."
+      },
+      "exported_json": null,
+      "exported_md": null
+    }
+  ],
+  "active_run_id": "run_3973035de1"
+}

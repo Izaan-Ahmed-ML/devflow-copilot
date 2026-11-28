@@ -1,0 +1,167 @@
+{
+  "run_metadata": {
+    "run_id": "run_b7a3791eba",
+    "created_at_utc": "2026-11-28T18:41:49.446639+00:00",
+    "model_name": "qwen3.5:0.8b",
+    "prompt_version": "artifacts_v2",
+    "source_input_mode": "combined",
+    "source_summary": "Client requires a webhook receiver endpoint (POST /webhooks/invoices) with HMAC validation, PostgreSQL persistence, and exponential backoff retry logic for failed ERP syncs."
+  },
+  "user_stories": [
+    {
+      "run_id": "run_b7a3791eba",
+      "story_id": "US-01",
+      "role": "Registered User",
+      "goal": "Verify invoice webhook configuration and enable retry logic.",
+      "benefit": "Ensure ERP syncs do not fail due to missing or invalid HTTP headers.",
+      "acceptance_criteria": [
+        "Webhook endpoint POST /webhooks/invoices is accessible via curl with valid Content-Type: application/json",
+        "HMAC validation header (HMAC-SHA256) is present in the request body",
+        "Retry history timeline is visible and clickable at the bottom of the dashboard",
+        "Dashboard displays webhook status (Success/Pending/Failed)"
+      ]
+    },
+    {
+      "run_id": "run_b7a3791eba",
+      "story_id": "US-02",
+      "role": "Registered User",
+      "goal": "Configure retry backoff logic for failed ERP syncs.",
+      "benefit": "Implement exponential backoff to prevent cascading failures during high-volume transactions.",
+      "acceptance_criteria": [
+        "Retry history timeline includes a 'Backoff Cap' section with numeric values (e.g., 10, 30, 60 seconds)",
+        "Dead-letter alert channel is configured in the webhook configuration",
+        "Retention period for raw payloads is set to at least 7 days"
+      ]
+    }
+  ],
+  "given_when_then": [
+    {
+      "run_id": "run_b7a3791eba",
+      "criterion_id": "AC-1",
+      "scenario": "Verify Webhook Endpoint Configuration",
+      "given": "User has a valid invoice record in the ERP system.",
+      "when": "User opens the dashboard and navigates to the 'Webhooks & Retry Dashboard' section.",
+      "then": "The dashboard displays webhook status (Success/Pending/Failed) and charts for recent events."
+    },
+    {
+      "run_id": "run_b7a3791eba",
+      "criterion_id": "AC-2",
+      "scenario": "Enable Retry Logic",
+      "given": "User has a failed ERP sync event recorded in the audit log.",
+      "when": "User clicks 'Audit Log toggle' to view retry history.",
+      "then": "The user can scroll through the timeline and see the current backoff cap, dead-letter channel, and retention period settings."
+    },
+    {
+      "run_id": "run_b7a3791eba",
+      "criterion_id": "AC-3",
+      "scenario": "Configure Retry Backoff Cap",
+      "given": "User has a failed ERP sync event with multiple retries.",
+      "when": "User navigates to the 'Webhooks & Retry Dashboard' and selects 'Retry Configuration'.",
+      "then": "The configuration page displays a numeric backoff cap (e.g., 10s, 30s, 60s) and an option to add a dead-letter alert channel."
+    },
+    {
+      "run_id": "run_b7a3791eba",
+      "criterion_id": "AC-4",
+      "scenario": "Set Retention Period",
+      "given": "User has a failed ERP sync event with multiple retries.",
+      "when": "User navigates to the 'Webhooks & Retry Dashboard' and selects 'Retention Configuration'.",
+      "then": "The configuration page displays a retention period (e.g., 7 days) for raw payloads."
+    }
+  ],
+  "implementation_plan": {
+    "run_id": "run_b7a3791eba",
+    "frontend": [
+      "Create POST /webhooks/invoices endpoint with HMAC-SHA256 validation.",
+      "Implement exponential backoff retry logic in the webhook handler.",
+      "Add dead-letter alert channel configuration for failed events.",
+      "Update dashboard UI to show webhook status, charts, and retry history timeline."
+    ],
+    "backend": [
+      "Create PostgreSQL table for invoice records with unique event_id.",
+      "Implement retry logic in the webhook handler using exponential backoff.",
+      "Configure dead-letter alert channel for failed events.",
+      "Update dashboard UI to show webhook status, charts, and retry history timeline."
+    ],
+    "data": [
+      "Create table for invoice records with unique event_id.",
+      "Implement retry logic in the webhook handler using exponential backoff.",
+      "Configure dead-letter alert channel for failed events.",
+      "Update dashboard UI to show webhook status, charts, and retry history timeline."
+    ],
+    "apis": [
+      "Create POST /webhooks/invoices endpoint with HMAC-SHA256 validation.",
+      "Implement exponential backoff retry logic in the webhook handler.",
+      "Add dead-letter alert channel configuration for failed events.",
+      "Update dashboard UI to show webhook status, charts, and retry history timeline."
+    ],
+    "dependencies": [
+      "Existing ERP system API",
+      "PostgreSQL database access"
+    ],
+    "risks": [
+      "HMAC validation may fail if key is not properly configured.",
+      "Dead-letter alert channel may be unavailable or misconfigured.",
+      "Retention period for raw payloads may expire, causing data loss."
+    ]
+  },
+  "qa_test_cases": [
+    {
+      "run_id": "run_b7a3791eba",
+      "case_id": "QA-1",
+      "category": "positive",
+      "title": "Webhook Endpoint Accessible",
+      "steps": [
+        "User opens the dashboard.",
+        "User navigates to 'Webhooks & Retry Dashboard' section."
+      ],
+      "expected_result": "Dashboard displays webhook status (Success/Pending/Failed) and charts for recent events."
+    },
+    {
+      "run_id": "run_b7a3791eba",
+      "case_id": "QA-2",
+      "category": "positive",
+      "title": "Retry History Timeline Visible",
+      "steps": [
+        "User clicks 'Audit Log toggle' to view retry history.",
+        "User scrolls through the timeline."
+      ],
+      "expected_result": "User can see current backoff cap, dead-letter channel, and retention period settings."
+    },
+    {
+      "run_id": "run_b7a3791eba",
+      "case_id": "QA-3",
+      "category": "negative",
+      "title": "Invalid Retry Backoff Cap",
+      "steps": [
+        "User navigates to 'Webhooks & Retry Dashboard' and selects 'Retry Configuration'.",
+        "User enters a backoff cap value (e.g., 10s)."
+      ],
+      "expected_result": "The configuration page displays the entered value but does not validate it against the system's actual retry logic."
+    },
+    {
+      "run_id": "run_b7a3791eba",
+      "case_id": "QA-4",
+      "category": "negative",
+      "title": "Dead-letter Alert Channel Missing",
+      "steps": [
+        "User navigates to 'Webhooks & Retry Dashboard' and selects 'Retry Configuration'.",
+        "User does not see an option to add a dead-letter alert channel."
+      ],
+      "expected_result": "The configuration page is missing the dead-letter alert channel option, violating the requirement for retry backoff logic."
+    },
+    {
+      "run_id": "run_b7a3791eba",
+      "case_id": "QA-5",
+      "category": "negative",
+      "title": "Retention Period Expiring",
+      "steps": [
+        "User navigates to 'Webhooks & Retry Dashboard' and selects 'Retention Configuration'.",
+        "User enters a retention period (e.g., 7 days)."
+      ],
+      "expected_result": "The configuration page displays the entered value but does not validate it against the system's actual retention policy."
+    }
+  ],
+  "developer_prompt": "Generate a comprehensive engineering artifact bundle for the invoice webhook endpoint. The bundle must include user stories detailing goal, benefit, and acceptance criteria; given/when/then scenarios covering webhook access, retry logic configuration, and dashboard visibility; implementation plan with frontend/backend/data/apis dependencies and identified risks; and QA test cases including positive, negative inputs, and expected results.",
+  "client_progress_update": "Draft engineering plan prepared; open requirements and risks flagged for review.",
+  "release_notes": "Draft release notes: scoped items outlined; pending final verification."
+}

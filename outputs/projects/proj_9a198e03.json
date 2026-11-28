@@ -1,0 +1,63 @@
+{
+  "project_id": "proj_9a198e03",
+  "name": "Invoice Status Webhook",
+  "created_at_utc": "2026-11-28T16:19:36.268371+00:00",
+  "updated_at_utc": "2026-11-28T16:20:24.672034+00:00",
+  "raw_text": "Build an asynchronous webhook receiver endpoint (POST /webhooks/invoices) that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts). Expose an internal status endpoint (GET /webhooks/invoices/{event_id}) and log audit entries for every delivery attempt. Unclear details: exact retry backoff cap, dead-letter alert channel, and retention period for raw payloads.",
+  "image_path": "D:\\devflow-copilot\\outputs\\uploads\\tmpjzbqweli.jpg",
+  "multimodal_context": null,
+  "spec": {
+    "project_summary": "A project specification for an asynchronous webhook receiver endpoint that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts). It also includes an internal status endpoint and log audit entries for every delivery attempt. Unclear details include exact retry backoff cap, dead-letter alert channel, and retention period for raw payloads.",
+    "features": [
+      {
+        "name": "POST /webhooks/invoices",
+        "description": "Validates HMAC-SHA256 signatures",
+        "priority": "medium"
+      },
+      {
+        "name": "Persist raw payload events to PostgreSQL",
+        "description": "Pertains raw payload events to PostgreSQL",
+        "priority": "medium"
+      },
+      {
+        "name": "Enqueue failed downstream ERP syncs for exponential backoff retry",
+        "description": "Enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts)",
+        "priority": "medium"
+      },
+      {
+        "name": "Internal status endpoint (GET /webhooks/invoices/{event_id})",
+        "description": "Expose an internal status endpoint",
+        "priority": "medium"
+      },
+      {
+        "name": "Log audit entries for every delivery attempt",
+        "description": "Log audit entries for every delivery attempt",
+        "priority": "medium"
+      }
+    ],
+    "user_stories": [
+      {
+        "role": "Developer",
+        "goal": "Implement the webhook receiver endpoint",
+        "benefit": "Ensure the endpoint is secure and reliable"
+      },
+      {
+        "role": "DevOps Engineer",
+        "goal": "Ensure data integrity and system reliability",
+        "benefit": "Maintain system performance and uptime"
+      }
+    ],
+    "assumptions": [
+      "Exact retry backoff cap is not specified",
+      "Dead-letter alert channel is not specified",
+      "Retention period for raw payloads is not specified"
+    ],
+    "open_questions": [
+      "What is the exact retry backoff cap?",
+      "What is the dead-letter alert channel?",
+      "What is the retention period for raw payloads?"
+    ]
+  },
+  "runs": [],
+  "active_run_id": null
+}

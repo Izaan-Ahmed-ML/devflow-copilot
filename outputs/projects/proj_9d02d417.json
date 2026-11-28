@@ -1,0 +1,57 @@
+{
+  "project_id": "proj_9d02d417",
+  "name": "Invoice Status Webhook",
+  "created_at_utc": "2026-11-28T16:17:07.922446+00:00",
+  "updated_at_utc": "2026-11-28T16:19:04.028452+00:00",
+  "raw_text": "Build an asynchronous webhook receiver endpoint (POST /webhooks/invoices) that validates HMAC-SHA256 signatures, persists raw payload events to PostgreSQL, and enqueues failed downstream ERP syncs for exponential backoff retry (max 5 attempts). Expose an internal status endpoint (GET /webhooks/invoices/{event_id}) and log audit entries for every delivery attempt. Unclear details: exact retry backoff cap, dead-letter alert channel, and retention period for raw payloads.",
+  "image_path": "D:\\devflow-copilot\\outputs\\uploads\\tmpl3rgaemg.jpg",
+  "multimodal_context": {
+    "input_mode": "combined",
+    "summary": "Client requires a webhook receiver endpoint for invoice processing with HMAC validation, PostgreSQL persistence of events, and exponential backoff retry logic for failed downstream ERP syncs.",
+    "observed_facts": [
+      "Webhook endpoint URL: POST /webhooks/invoices",
+      "Status endpoint: GET /webhooks/invoices/{event_id}",
+      "Audit log toggle exists on the dashboard",
+      "Retry history timeline is visible at the bottom of the screen"
+    ],
+    "assumed_details": [
+      "The retry logic description mentions 'failed POST requests' but doesn't specify the exact backoff cap or dead-letter channel details.",
+      "The retention period for raw payloads is not explicitly stated."
+    ],
+    "absent_or_unclear": [
+      "Exact retry backoff cap (e.g., 5 seconds, exponential), dead-letter alert channel, and retention period for raw payloads"
+    ],
+    "ui_elements": [
+      {
+        "component_name": "Audit Log toggle",
+        "visible_state": "Visible (grayed out)",
+        "interactions": [
+          "User can toggle visibility of audit log entries"
+        ],
+        "source": "image | text",
+        "evidence_note": "The toggle is explicitly labeled 'Audit Log toggle' on the dashboard."
+      },
+      {
+        "component_name": "Retry History Timeline",
+        "visible_state": "Visible (blue arrows pointing to a circular button)",
+        "interactions": [
+          "User can navigate through retry history"
+        ],
+        "source": "image | text",
+        "evidence_note": "Blue annotations indicate the timeline and connection to system retry logic."
+      },
+      {
+        "component_name": "Webhook Status Buttons (Success/Pending/Failed)",
+        "visible_state": "Visible (green/yellow/red colored buttons at top right)",
+        "interactions": [
+          "User can view status of webhook events"
+        ],
+        "source": "image | text",
+        "evidence_note": "Status buttons are clearly labeled 'SUCCESS', 'PENDING', and 'FAILED'."
+      }
+    ]
+  },
+  "spec": null,
+  "runs": [],
+  "active_run_id": null
+}
